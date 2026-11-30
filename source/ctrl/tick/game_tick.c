@@ -90,3 +90,31 @@ void tick_power_off() {
     update_rng();
     increment_frame();
 }
+
+void tick_main_menu() {
+    Controls.update_menu();
+    // TODO change alpha
+    if (FRAME_NUM % 4 == 0) { // TODO magic numbers (4.8f)
+        switch (rnd_max(100)) {
+            case 1:
+                REG_BG0HOFS = 240;
+                REG_BG0VOFS = 160;
+                break;
+            case 2:
+                REG_BG0HOFS = 0;
+                REG_BG0VOFS = 160;
+                break;
+            case 3:
+                REG_BG0HOFS = 240;
+                REG_BG0VOFS = 0;
+                break;
+            default:
+                REG_BG0HOFS = 0;
+                REG_BG0VOFS = 0;
+                break;
+        }
+    }
+    update_rng();
+    increment_frame();
+    // TODO move vsync to here?
+}

@@ -2,11 +2,25 @@
 
 #include <tonc_bios.h>
 
-#include "menu.h"
-
 #include "debug.h"
 #include "game_state.h"
 #include "components/cursor.h"
+#include "graphics/background.h"
+#include "graphics/display.h"
+#include "tick/game_tick.h"
+
+
+void init_menu() {
+    // TODO remove
+    //memcpy(&pal_bg_mem[16], officePal, officePalLen);
+    Cursor.load();
+    Cursor.set_choice(MENU_NEW_GAME);
+
+    // set up BG0 for a 4bpp 64x32t map, using
+    //   using charblock 0 and screenblock 31
+    Background.set_main_menu(); // TODO move
+    Display.set_main_menu();
+}
 
 void run_top_menu() {
     init_menu();
@@ -14,7 +28,6 @@ void run_top_menu() {
 
     while (GAME_PHASE == MENU_HOME) {
         tick_main_menu();
-        // TODO: random flickering
         VBlankIntrWait();
     }
 
