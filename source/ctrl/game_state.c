@@ -3,6 +3,7 @@
 
 // kinda dumb but necessary for compilation
 enum GamePhases GAME_PHASE;
+enum Progress GAME_PROGRESS;
 u8 NIGHT_NUM;
 int FRAME_NUM;
 enum Jumpscares JUMPSCARER;
@@ -28,5 +29,6 @@ void reset_game_state() {
 void load_progress() {
     // TODO
     NIGHT_NUM = 5;
+    GAME_PROGRESS = BEAT_NIGHT_5;
     // TODO load unlocks, etc
 }

@@ -9,6 +9,14 @@ enum GamePhases {
     NIGHT_INTRO, NIGHT_POWER_ON, NIGHT_POWER_OFF, NIGHT_JUMPSCARE, NIGHT_DEATH, NIGHT_VICTORY
 };
 
+enum Progress {
+    BEAT_NOTHING,
+    BEAT_NIGHT_1, BEAT_NIGHT_2, BEAT_NIGHT_3, BEAT_NIGHT_4, BEAT_NIGHT_5,
+    BEAT_NIGHT_6, BEAT_CUSTOM_NIGHT, BEAT_420
+};
+
+extern enum Progress GAME_PROGRESS;
+
 extern enum GamePhases GAME_PHASE;
 
 enum Jumpscares {
