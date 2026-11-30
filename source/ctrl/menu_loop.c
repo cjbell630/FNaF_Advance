@@ -1,6 +1,8 @@
 #include "menu_loop.h"
 
 #include <tonc_bios.h>
+#include <tonc_memdef.h>
+#include <tonc_memmap.h>
 
 #include "debug.h"
 #include "game_state.h"
@@ -21,6 +23,7 @@ void init_menu() {
     Background.set_main_menu(); // TODO move
     Display.set_main_menu();
     init_clock();
+    REG_BLDCNT = BLD_TOP(BLD_BG0) | BLD_BLACK; // TODO move
 }
 
 void run_top_menu() {

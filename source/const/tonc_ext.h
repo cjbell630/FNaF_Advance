@@ -1,0 +1,6 @@
+#ifndef FNAF_ADVANCE_TONC_EXT_H
+#define FNAF_ADVANCE_TONC_EXT_H
+
+#define BLD_EY_SHIFT 0
+
+#endif //FNAF_ADVANCE_TONC_EXT_H

@@ -11,6 +11,8 @@
 #include "graphics/graphics.h"
 #include "debug.h"
 
+#include "const/tonc_ext.h"
+
 /* CONSTS */
 
 const static int FRAMES_PER_HOUR = 5400;
@@ -93,8 +95,10 @@ void tick_power_off() {
 
 void tick_main_menu() {
     Controls.update_menu();
-    // TODO change alpha
-    if (FRAME_NUM % 4 == 0) { // TODO magic numbers (4.8f)
+
+    // TODO timing REG_BLDY = BLDY(rnd_max(16));
+
+    if (FRAME_NUM % 5 == 0) { // TODO magic numbers (4.8f)
         switch (rnd_max(100)) {
             case 1:
                 REG_BG0HOFS = 240;
