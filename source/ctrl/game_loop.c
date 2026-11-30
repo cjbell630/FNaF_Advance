@@ -1,7 +1,7 @@
 #include "game_loop.h"
 #include "components/camera/camera.h"
 #include "components/animatronics/animatronics_controller.h"
-#include "tick/game_tick.h"
+#include "tick.h"
 #include "components/equipment.h"
 #include "components/power.h"
 #include "components/spooky_effects.h"

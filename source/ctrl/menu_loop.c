@@ -7,7 +7,7 @@
 #include "components/cursor.h"
 #include "graphics/background.h"
 #include "graphics/display.h"
-#include "tick/game_tick.h"
+#include "tick.h"
 
 
 void init_menu() {

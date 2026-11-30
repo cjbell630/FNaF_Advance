@@ -1,4 +1,4 @@
-#include "game_tick.h"
+#include "ctrl/tick.h"
 #include "util/random.h"
 #include "util/util.h"
 #include "components/camera/camera.h"
