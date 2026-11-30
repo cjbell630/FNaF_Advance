@@ -99,6 +99,7 @@ void tick_main_menu() {
     // TODO timing REG_BLDY = BLDY(rnd_max(16));
 
     if (FRAME_NUM % 5 == 0) { // TODO magic numbers (4.8f)
+        // TODO set blip alpha to 12-25 rnd
         switch (rnd_max(100)) {
             case 1:
                 REG_BG0HOFS = 240;
@@ -117,6 +118,10 @@ void tick_main_menu() {
                 REG_BG0VOFS = 0;
                 break;
         }
+    }
+    if (FRAME_NUM % 18 == 0) { // TODO magic number
+        // TODO increment blip frame
+        // if rnd 0,1,2 == 0 then show else hide
     }
     update_rng();
     increment_frame();
