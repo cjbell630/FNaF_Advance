@@ -29,6 +29,6 @@ void reset_game_state() {
 void load_progress() {
     // TODO
     NIGHT_NUM = 5;
-    GAME_PROGRESS = BEAT_NIGHT_5;
+    GAME_PROGRESS = BEAT_NIGHT_4;
     // TODO load unlocks, etc
 }
