@@ -6,11 +6,12 @@
 #include <tonc_oam.h>
 #include <tonc_types.h>
 
+#include "debug.h"
 #include "ctrl/game_state.h"
 #include "graphics/objects.h"
 
 enum MainMenuOption choice; // TODO handle for other menus
-OBJ_ATTR *cursor;
+
 // TODO move
 #define CURSOR_TILE_START 1
 #define CURSOR_PALBANK 0
@@ -23,18 +24,16 @@ OBJ_ATTR *cursor;
 #define OPTION_Y(n) (95+15*(n))
 
 
-
 enum MainMenuOption cursor_get_choice() {
     return choice;
 }
 
 void cursor_load() {
-    cursor = &oam_mem[0];
     obj_set_attr(
-            cursor,
-            ATTR0_REG | ATTR0_SQUARE | ATTR0_4BPP,
-            ATTR1_SIZE_8x8,
-            ATTR2_PALBANK(CURSOR_PALBANK) | ATTR2_ID(CURSOR_TILE_START) | ATTR2_PRIO(LAYER_0)
+        &oam_mem[0],
+        ATTR0_REG | ATTR0_SQUARE | ATTR0_4BPP,
+        ATTR1_SIZE_8x8,
+        ATTR2_PALBANK(CURSOR_PALBANK) | ATTR2_ID(CURSOR_TILE_START) | ATTR2_PRIO(LAYER_0)
     );
 
     Objects.show(OBJECT_CURSOR);
@@ -53,28 +52,49 @@ bool cursor_set_choice(enum MainMenuOption newChoice) {
     // create menu state item and progress state item in game_state and use those
     // and the current choice to determine here
 
+    switch (newChoice) {
+        case MENU_NEW_GAME:
+        case MENU_CONTINUE:
+            break;
+        case MENU_NIGHT_SIX:
+            if (GAME_PROGRESS < BEAT_NIGHT_5) {
+                return false;
+            }
+            break;
+        case MENU_CUSTOM_NIGHT:
+            if (GAME_PROGRESS < BEAT_NIGHT_6) {
+                return false;
+            }
+            break;
+        default:
+            return false;
+    }
 
     choice = newChoice;
     Objects.set_position(OBJECT_CURSOR, CURSOR_X, OPTION_Y(choice));
     return true;
 }
 
-void cursor_down() {
-    int new_choice = choice + 1;
-    while (new_choice < 2/*TODO magic*/ && !cursor_set_choice(new_choice)) {
-        new_choice++;
+void cursor_step(int step_size) {
+    enum MainMenuOption new_choice = choice + step_size;
+    while (
+        new_choice >= MENU_NEW_GAME &&
+        new_choice <= MENU_CUSTOM_NIGHT &&
+        !cursor_set_choice(new_choice)
+    ) {
+        new_choice += step_size;
     }
+}
+
+void cursor_down() {
+    cursor_step(1);
 }
 
 void cursor_up() {
-    int new_choice = choice - 1;
-    while (new_choice > -1 && !cursor_set_choice(new_choice)) {
-        new_choice--;
-    }
+    cursor_step(-1);
 }
 
 void cursor_select() {
-
     switch (Cursor.get_choice()) {
         case MENU_NEW_GAME:
             GAME_PHASE = NIGHT_NEWSPAPER;
