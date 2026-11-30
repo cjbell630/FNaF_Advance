@@ -8,6 +8,7 @@ struct CursorWrapper {
     void (*hide)();
     void (*down)();
     void (*up)();
+    void (*select)();
     bool (*set_choice)(enum MainMenuOption choice);
     enum MainMenuOption (*get_choice)();
 };

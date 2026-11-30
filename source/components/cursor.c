@@ -6,6 +6,7 @@
 #include <tonc_oam.h>
 #include <tonc_types.h>
 
+#include "ctrl/game_state.h"
 #include "graphics/objects.h"
 
 enum MainMenuOption choice; // TODO handle for other menus
@@ -72,6 +73,29 @@ void cursor_up() {
     }
 }
 
+void cursor_select() {
+
+    switch (Cursor.get_choice()) {
+        case MENU_NEW_GAME:
+            GAME_PHASE = NIGHT_NEWSPAPER;
+            NIGHT_NUM = 1;
+            break;
+        case MENU_CONTINUE:
+            GAME_PHASE = NIGHT_INTRO;
+            // NIGHT_NUM = 5; // preset to saved night
+            break;
+        case MENU_NIGHT_SIX:
+            GAME_PHASE = NIGHT_INTRO;
+            NIGHT_NUM = 6;
+            break;
+        case MENU_CUSTOM_NIGHT:
+            // TODO implement custom night menu
+            break;
+        default:
+            break;
+    }
+}
+
 
 struct CursorWrapper Cursor = {
     .load = &cursor_load,
@@ -79,5 +103,6 @@ struct CursorWrapper Cursor = {
     .down = &cursor_down,
     .up = &cursor_up,
     .set_choice = &cursor_set_choice,
-    .get_choice = &cursor_get_choice
+    .get_choice = &cursor_get_choice,
+    .select = &cursor_select
 };
