@@ -32,7 +32,7 @@ void init_menu() {
     //switch backgrounds etc
     //int stage = 0;
     //int menu_choice = 0;
-    timer = -1;
+    timer = -1; // TODO move timer logic to clock?
 
     // set up BG0 for a 4bpp 64x32t map, using
     //   using charblock 0 and screenblock 31
@@ -41,27 +41,27 @@ void init_menu() {
 }
 
 void tick_main_menu() {
-    // TODO is this accurate to the og game? when was this implemented?
-    // TODO once that's checked, replace -1 and 0 with const/macros
-    if (timer == -1) {
-        // maybe change to less than 0
-        if (rnd_max(50) == 0) {
-            // 2% chance to change screens every frame
-            //below line forces it to not choose the top left if it's already there
-            //TODO: make it more likely to change multiple times in a row like the original seems to do
-            const int force_offset = !((REG_BG0HOFS % 240) && (REG_BG0VOFS % 160)); //0 if on tl, 1 or 2 otherwise
-            REG_BG0HOFS = (rnd_max(2) + force_offset) * 240; //
-            REG_BG0VOFS = (rnd_max(2) + force_offset) * 160;
-            timer = rnd_max(MAX_FRAMES_FOR_FACE_GLITCH - MIN_FRAMES_FOR_FACE_GLITCH) + MIN_FRAMES_FOR_FACE_GLITCH;
+    // TODO change alpha
+    if (timer % 4 == 0) { // TODO magic numbers
+        switch (rnd_max(100)) {
+            case 1:
+                REG_BG0HOFS = 240;
+                REG_BG0VOFS = 160;
+                break;
+            case 2:
+                REG_BG0HOFS = 0;
+                REG_BG0VOFS = 160;
+                break;
+            case 3:
+                REG_BG0HOFS = 240;
+                REG_BG0VOFS = 0;
+                break;
+            default:
+                REG_BG0HOFS = 0;
+                REG_BG0VOFS = 0;
+                break;
         }
-    } else if (timer == 0) {
-        REG_BG0HOFS = 0;
-        REG_BG0VOFS = 0;
-        timer = -1;
-    } else {
-        timer--;
     }
-
-
     Controls.update_menu();
+    timer++;
 }
