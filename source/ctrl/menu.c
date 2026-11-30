@@ -20,7 +20,6 @@ const int MIN_FRAMES_FOR_FACE_GLITCH = 2;
 
 /* Menu */
 
-u8 saved_night;
 int timer;
 
 void init_menu() {
@@ -29,15 +28,6 @@ void init_menu() {
     //memcpy(&pal_bg_mem[16], officePal, officePalLen);
     Cursor.load();
     Cursor.set_choice(MENU_NEW_GAME);
-
-
-    saved_night = 5;/* TODO GAMEPAK_RAM[0];*/ /* TODO make 0 (the save location) a const/macro */
-    /* TODO load completion data (eg. num stars, whether night 6/7 are unlocked, etc) */
-
-    mgba_printf("loaded ");
-    mgba_printf(saved_night == 0 ? "0" : saved_night == 9 ? "9" : "something else");
-    mgba_printf("\n");
-
 
     //switch backgrounds etc
     //int stage = 0;

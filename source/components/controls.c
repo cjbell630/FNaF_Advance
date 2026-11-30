@@ -70,7 +70,7 @@ void controls_menu() {
                 break;
             case MENU_CONTINUE:
                 GAME_PHASE = NIGHT_INTRO;
-                NIGHT_NUM = 5; // saved_night
+                // NIGHT_NUM = 5; // preset to saved night
                 break;
             case MENU_NIGHT_SIX:
                 GAME_PHASE = NIGHT_INTRO;
@@ -151,6 +151,7 @@ void controls_cam() {
     controls_universal();
     if (CTRL_CLOSE_CAM) {
         // TODO this doesn't really need to be toggle tho, esp since there are no side effects of disabling camera
+        // TODO all of this should automatically be called whenever the cams are brought down
         Equipment.toggle(CAMERA);
         Graphics.game_display_office();
         Animatronics.on_cams_down();

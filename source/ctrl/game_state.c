@@ -24,3 +24,9 @@ void reset_game_state() {
     GAME_PHASE = MENU_HOME;
     NIGHT_NUM = 0;
 }
+
+void load_progress() {
+    // TODO
+    NIGHT_NUM = 5;
+    // TODO load unlocks, etc
+}

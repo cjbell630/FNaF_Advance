@@ -22,6 +22,7 @@ void run_top_menu() {
 }
 
 void run_menu_loop() {
+    load_progress(); // TODO should this be here or in run_top_menu?
     while (true) {
         switch (GAME_PHASE) {
             case MENU_HOME:
