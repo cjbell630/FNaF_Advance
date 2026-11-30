@@ -32,6 +32,7 @@ void background_settings_main_menu() {
     REG_BG0HOFS = 0;
     REG_BG0VOFS = 0;
     REG_BG0CNT = BG_PRIO(3) | BG_CBB(0) | BG_SBB(13) | BG_4BPP | BG_REG_64x64;
+    REG_BLDCNT = BLD_TOP(BLD_BG0) | BLD_BLACK;
 }
 
 void background_settings_newspaper() {
