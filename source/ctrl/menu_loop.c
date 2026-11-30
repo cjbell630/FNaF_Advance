@@ -20,6 +20,7 @@ void init_menu() {
     //   using charblock 0 and screenblock 31
     Background.set_main_menu(); // TODO move
     Display.set_main_menu();
+    init_clock();
 }
 
 void run_top_menu() {
