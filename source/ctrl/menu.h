@@ -3,6 +3,6 @@
 
 void init_menu();
 
-void activate_menu();
+void tick_main_menu();
 
 #endif //FNAF_ADVANCE_MENU_H
