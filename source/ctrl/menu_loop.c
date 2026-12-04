@@ -14,7 +14,7 @@
 
 void init_menu() {
     Cursor.load();
-    Cursor.set_choice(MENU_NEW_GAME);
+    Cursor.set_choice(MENU_CHOICE_NEW_GAME);
     Background.set_main_menu(); // TODO move
     Display.set_main_menu();
     init_clock();
@@ -38,7 +38,7 @@ void run_menu_loop() {
             case MENU_HOME:
                 run_top_menu();
                 break;
-            case MENU_OPTIONS:
+            case MENU_CHOICE_OPTIONS:
                 // TODO options menu
                 break;
             default: // exit function when any other state is reached

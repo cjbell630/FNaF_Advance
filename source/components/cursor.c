@@ -21,7 +21,7 @@ enum MainMenuOption choice; // TODO handle for other menus
 #define LAYER_3 0
 
 #define CURSOR_X 20
-#define OPTION_Y(n) (85+13*(n))
+#define OPTION_Y(n) (85+14*(n))
 
 
 enum MainMenuOption cursor_get_choice() {
@@ -53,15 +53,16 @@ bool cursor_set_choice(enum MainMenuOption newChoice) {
     // and the current choice to determine here
 
     switch (newChoice) {
-        case MENU_NEW_GAME:
-        case MENU_CONTINUE:
+        case MENU_CHOICE_NEW_GAME:
+        case MENU_CHOICE_CONTINUE:
+        case MENU_CHOICE_OPTIONS:
             break;
-        case MENU_NIGHT_SIX:
+        case MENU_CHOICE_NIGHT_SIX:
             if (GAME_PROGRESS < BEAT_NIGHT_5) {
                 return false;
             }
             break;
-        case MENU_CUSTOM_NIGHT:
+        case MENU_CHOICE_CUSTOM_NIGHT:
             if (GAME_PROGRESS < BEAT_NIGHT_6) {
                 return false;
             }
@@ -78,8 +79,8 @@ bool cursor_set_choice(enum MainMenuOption newChoice) {
 void cursor_step(int step_size) {
     enum MainMenuOption new_choice = choice + step_size;
     while (
-        new_choice >= MENU_NEW_GAME &&
-        new_choice <= MENU_CUSTOM_NIGHT &&
+        new_choice >= MENU_CHOICE_NEW_GAME &&
+        new_choice <= MENU_CHOICE_OPTIONS &&
         !cursor_set_choice(new_choice)
     ) {
         new_choice += step_size;
@@ -96,19 +97,19 @@ void cursor_up() {
 
 void cursor_select() {
     switch (Cursor.get_choice()) {
-        case MENU_NEW_GAME:
+        case MENU_CHOICE_NEW_GAME:
             GAME_PHASE = NIGHT_NEWSPAPER;
             NIGHT_NUM = 1;
             break;
-        case MENU_CONTINUE:
+        case MENU_CHOICE_CONTINUE:
             GAME_PHASE = NIGHT_INTRO;
             // NIGHT_NUM = 5; // preset to saved night
             break;
-        case MENU_NIGHT_SIX:
+        case MENU_CHOICE_NIGHT_SIX:
             GAME_PHASE = NIGHT_INTRO;
             NIGHT_NUM = 6;
             break;
-        case MENU_CUSTOM_NIGHT:
+        case MENU_CHOICE_CUSTOM_NIGHT:
             // TODO implement custom night menu
             break;
         default:
