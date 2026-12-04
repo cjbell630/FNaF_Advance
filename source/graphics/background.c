@@ -1,7 +1,8 @@
 #include "background.h"
 #include "bg_pal_handler.h"
 
-#include "images/backgrounds/menu/menu.h"
+#include "images/backgrounds/menu/menu_background.h"
+#include "images/backgrounds/menu/menu_text.h"
 #include "images/backgrounds/newspaper/newspaper.h"
 #include "images/backgrounds/transition/night.h"
 
@@ -20,18 +21,17 @@ const int NEWSPAPER_SBB = 28;
 #define LAYER_3 0
 
 void background_settings_main_menu() {
+    memcpy(pal_bg_mem, menu_backgroundPal, menu_backgroundPalLen);
+    memcpy(&tile_mem[0][0], menu_backgroundTiles, menu_backgroundTilesLen);
+    memcpy(&se_mem[13][0], menu_backgroundMap, menu_backgroundMapLen);
 
-    // Load palette
-    memcpy(pal_bg_mem, menuPal, menuPalLen);
-
-    // Load tiles into CBB 0
-    memcpy(&tile_mem[0][0], menuTiles, menuTilesLen);
-
-    // Load map into SBB 30
-    memcpy(&se_mem[13][0], menuMap, menuMapLen);
+    memcpy(&pal_bg_mem[16], menu_textPal, menu_textPalLen);
+    memcpy(&tile_mem[11][0], menu_textTiles, menu_textTilesLen);
+    memcpy(&se_mem[18][0], menu_textMap, menu_textMapLen);
     REG_BG0HOFS = 0;
     REG_BG0VOFS = 0;
     REG_BG0CNT = BG_PRIO(3) | BG_CBB(0) | BG_SBB(13) | BG_4BPP | BG_REG_64x64;
+    REG_BG1CNT = BG_PRIO(3) | BG_CBB(11) | BG_SBB(18) | BG_4BPP | BG_REG_64x64;
     REG_BLDCNT = BLD_TOP(BLD_BG0) | BLD_BLACK;
 }
 

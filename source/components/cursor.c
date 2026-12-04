@@ -21,7 +21,7 @@ enum MainMenuOption choice; // TODO handle for other menus
 #define LAYER_3 0
 
 #define CURSOR_X 20
-#define OPTION_Y(n) (95+15*(n))
+#define OPTION_Y(n) (85+13*(n))
 
 
 enum MainMenuOption cursor_get_choice() {

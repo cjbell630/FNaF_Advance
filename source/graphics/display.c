@@ -4,7 +4,7 @@
 #include <tonc_memmap.h>
 
 void display_settings_main_menu() {
-    REG_DISPCNT = DCNT_OBJ | DCNT_BG0 | DCNT_OBJ_1D | DCNT_MODE0;
+    REG_DISPCNT = DCNT_OBJ | DCNT_BG0 | DCNT_BG1 | DCNT_OBJ_1D | DCNT_MODE0;
 }
 
 void display_settings_still_cinematic() {
