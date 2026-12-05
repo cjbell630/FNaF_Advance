@@ -1,8 +1,6 @@
 #ifndef FNAF_ADVANCE_OBJECTS_H
 #define FNAF_ADVANCE_OBJECTS_H
 
-#include <stdbool.h>
-
 enum ObjectNames {
     OBJECT_CURSOR
 };
