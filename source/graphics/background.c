@@ -16,10 +16,6 @@
 const int NEWSPAPER_PB = 1;
 const int NEWSPAPER_CBB = 0;
 const int NEWSPAPER_SBB = 28;
-#define LAYER_0 3
-#define LAYER_1 2
-#define LAYER_2 1
-#define LAYER_3 0
 
 void background_settings_main_menu() {
     memcpy(pal_bg_mem, menu_backgroundPal, menu_backgroundPalLen);
@@ -37,6 +33,7 @@ void background_settings_main_menu() {
 }
 
 void background_settings_newspaper() {
+    Background.set_blend(0); // TODO change to reset function
     REG_BG0HOFS = 0;
     REG_BG0VOFS = 0; // load newspaper into memory
     // Load palette
@@ -52,6 +49,7 @@ void background_settings_newspaper() {
 }
 
 void background_settings_night_intro() {
+    Background.set_blend(0); // TODO change to reset function
     REG_BG0HOFS = 0;
     REG_BG0VOFS = 0; // load newspaper into memory
     // Load palette
@@ -68,13 +66,13 @@ void background_settings_night_intro() {
 void background_settings_office() {
     REG_BG3HOFS = 0;
     // TODO might need to reaffirm this in switching functions
-    REG_BG0CNT = BG_PRIO(LAYER_0) | BG_CBB(MAIN_CBB) | BG_SBB(MAIN_SBB) | BG_8BPP | BG_REG_64x32;
+    REG_BG0CNT = BG_PRIO(3) | BG_CBB(MAIN_CBB) | BG_SBB(MAIN_SBB) | BG_8BPP | BG_REG_64x32;
 }
 
 void background_set_cams() {
     REG_BG3HOFS = 0;
     // TODO might need to reaffirm this in switching functions
-    REG_BG1CNT = BG_PRIO(LAYER_1) | BG_CBB(MAIN_CBB) | BG_SBB(MAIN_SBB) | BG_8BPP | BG_REG_64x64;
+    REG_BG1CNT = BG_PRIO(2) | BG_CBB(MAIN_CBB) | BG_SBB(MAIN_SBB) | BG_8BPP | BG_REG_64x64;
 }
 
 void background_set_menu_frame(int frame_num) {
@@ -109,7 +107,7 @@ void background_set_blend(int level) {
     REG_BLDY = BLDY(level);
 }
 
-
+// TODO reset background function
 
 struct BackgroundWrapper Background = {
     .set_main_menu = &background_settings_main_menu,
