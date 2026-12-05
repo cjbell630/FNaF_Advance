@@ -10,6 +10,7 @@
 #include <tonc_core.h>
 #include <tonc_memdef.h>
 #include <tonc_memmap.h>
+#include "const/tonc_ext.h"
 
 
 const int NEWSPAPER_PB = 1;
@@ -24,13 +25,13 @@ void background_settings_main_menu() {
     memcpy(pal_bg_mem, menu_backgroundPal, menu_backgroundPalLen);
     memcpy(&tile_mem[0][0], menu_backgroundTiles, menu_backgroundTilesLen);
     memcpy(&se_mem[13][0], menu_backgroundMap, menu_backgroundMapLen);
+    REG_BG0HOFS = 0;
+    REG_BG0VOFS = 0;
+    REG_BG0CNT = BG_PRIO(3) | BG_CBB(0) | BG_SBB(13) | BG_4BPP | BG_REG_64x64;
 
     memcpy(&pal_bg_mem[16], menu_textPal, menu_textPalLen);
     memcpy(&tile_mem[11][0], menu_textTiles, menu_textTilesLen);
     memcpy(&se_mem[18][0], menu_textMap, menu_textMapLen);
-    REG_BG0HOFS = 0;
-    REG_BG0VOFS = 0;
-    REG_BG0CNT = BG_PRIO(3) | BG_CBB(0) | BG_SBB(13) | BG_4BPP | BG_REG_64x64;
     REG_BG1CNT = BG_PRIO(3) | BG_CBB(11) | BG_SBB(18) | BG_4BPP | BG_REG_64x64;
     REG_BLDCNT = BLD_TOP(BLD_BG0) | BLD_BLACK;
 }
@@ -77,7 +78,24 @@ void background_set_cams() {
 }
 
 void background_set_menu_frame(int frame_num) {
-
+    switch (frame_num) {
+        case 1: // TODO enums
+            REG_BG0HOFS = 240;
+            REG_BG0VOFS = 160;
+            break;
+        case 2:
+            REG_BG0HOFS = 0;
+            REG_BG0VOFS = 160;
+            break;
+        case 3:
+            REG_BG0HOFS = 240;
+            REG_BG0VOFS = 0;
+            break;
+        default:
+            REG_BG0HOFS = 0;
+            REG_BG0VOFS = 0;
+            break;
+    }
 }
 
 
@@ -85,6 +103,10 @@ void background_load_frame(const Frame* frame, const u16 cbb, const u16 sbb) {
     dma3_cpy(&pal_bg_mem[0], frame->palette, frame->palette_length);
     dma3_cpy(&tile_mem[cbb][0], frame->tiles, frame->tiles_length);
     dma3_cpy(&se_mem[sbb][0], frame->screen_entry, frame->screen_entry_length);
+}
+
+void background_set_blend(int level) {
+    REG_BLDY = BLDY(level);
 }
 
 
@@ -95,5 +117,7 @@ struct BackgroundWrapper Background = {
     .set_night_intro = &background_settings_night_intro,
     .set_office = &background_settings_office,
     .set_cams = &background_set_cams,
-    .load_frame = &background_load_frame
+    .load_frame = &background_load_frame,
+    .set_menu_frame = &background_set_menu_frame,
+    .set_blend = &background_set_blend
 };

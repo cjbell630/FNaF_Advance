@@ -13,6 +13,8 @@ struct BackgroundWrapper {
     void (*set_office)();
     void (*set_cams)();
     void (*load_frame)(const Frame* frame, const u16 cbb, const u16 sbb);
+    void (*set_menu_frame)(int frame_num);
+    void (*set_blend)(int level);
 };
 
 extern struct BackgroundWrapper Background;

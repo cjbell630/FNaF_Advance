@@ -11,7 +11,7 @@
 #include "graphics/graphics.h"
 #include "debug.h"
 
-#include "const/tonc_ext.h"
+#include "graphics/background.h"
 
 /* CONSTS */
 
@@ -95,29 +95,10 @@ void tick_power_off() {
 
 void tick_main_menu() {
     Controls.update_menu();
-
-    // TODO timing REG_BLDY = BLDY(rnd_max(16));
-
     if (frame_multiple(5)) { // TODO magic numbers (4.8f)
+        Background.set_blend(rnd_max(16)); // TODO timing
         // TODO set blip alpha to 12-25 rnd
-        switch (rnd_max(100)) {
-            case 1:
-                REG_BG0HOFS = 240;
-                REG_BG0VOFS = 160;
-                break;
-            case 2:
-                REG_BG0HOFS = 0;
-                REG_BG0VOFS = 160;
-                break;
-            case 3:
-                REG_BG0HOFS = 240;
-                REG_BG0VOFS = 0;
-                break;
-            default:
-                REG_BG0HOFS = 0;
-                REG_BG0VOFS = 0;
-                break;
-        }
+        Background.set_menu_frame(rnd_max(100));
     }
     if (frame_multiple(18)) { // TODO magic number
         // TODO increment blip frame
