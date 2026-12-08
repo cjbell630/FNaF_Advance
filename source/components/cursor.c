@@ -1,6 +1,6 @@
 #include "components/cursor.h"
 
-#include "images/sprites/cursor/cursor_image.h"
+#include "images/sprites/menu/cursor_image.h"
 
 #include <string.h>
 #include <tonc_oam.h>
