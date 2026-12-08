@@ -20,10 +20,10 @@ endif()
 message(STATUS "Passed checks! :)")
 
 
-cmake_minimum_required(VERSION 3.17)
+cmake_minimum_required(VERSION 3.23)
 project(FNaF_Advance C ASM)
 
-set(CMAKE_C_STANDARD 17)
+set(CMAKE_C_STANDARD 23)
 
 file(GLOB_RECURSE SRC_FILES CONFIGURE_DEPENDS source/*.c)
 file(GLOB_RECURSE ASSET_FILES CONFIGURE_DEPENDS assets/*.c)
