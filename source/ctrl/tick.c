@@ -1,6 +1,6 @@
 #include "ctrl/tick.h"
+
 #include "util/random.h"
-#include "util/util.h"
 #include "components/camera/camera.h"
 #include "components/animatronics/animatronics_controller.h"
 #include "components/power.h"
@@ -9,9 +9,10 @@
 #include "ctrl/game_state.h"
 #include "components/controls.h"
 #include "graphics/graphics.h"
-#include "debug.h"
-
 #include "graphics/background.h"
+
+#include "debug.h"
+#include <tonc_input.h>
 
 /* CONSTS */
 

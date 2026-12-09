@@ -1,5 +1,4 @@
 #include "ctrl/game_state.h"
-#include "util/util.h"
 
 // kinda dumb but necessary for compilation
 enum GamePhases GAME_PHASE;

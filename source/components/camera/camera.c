@@ -1,10 +1,12 @@
 #include "camera.h"
-#include "util/util.h"
+
 #include "const/room_names.h"
 #include "graphics/graphics.h"
 #include "ctrl/game_state.h"
 #include "components/spooky_effects.h"
 #include "components/animatronics/animatronics_controller.h"
+
+#include <tonc_memmap.h>
 
 #define SHOULD_PAN(n) ((n) != ROOM_CLOSET && (n) != ROOM_KITCHEN)
 
@@ -27,7 +29,7 @@ s8 cam_scroll_dir;
 
 
 void cam_select_room(enum RoomNames room) {
-    room = continuous_modulo(room, NUM_ROOMS); // puts the value between 0 and 10 inclusive
+    //room = continuous_modulo(room, NUM_ROOMS); // puts the value between 0 and 10 inclusive
     if (!SHOULD_PAN(room)) {
         REG_BG1HOFS = 0; // TODO move this to graphics?
     }
