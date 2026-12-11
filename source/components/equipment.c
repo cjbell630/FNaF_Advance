@@ -113,6 +113,7 @@ void equipment_toggle(const enum EquipmentNames target) {
             if (l_door_anim_frame == 0) {
                 // TODO check if bonnie is in room
                 l_door_anim_frame = NUM_DOOR_FRAMES;
+                Sound.play(statuses[LEFT_DOOR] ? SOUND_DOOR_OPEN : SOUND_DOOR_CLOSE);
                 statuses[LEFT_DOOR] = !statuses[LEFT_DOOR];
             }
             break;
@@ -120,6 +121,7 @@ void equipment_toggle(const enum EquipmentNames target) {
             if (r_door_anim_frame == 0) {
                 // TODO check if freddy or chica is in room
                 r_door_anim_frame = NUM_DOOR_FRAMES;
+                Sound.play(statuses[RIGHT_DOOR] ? SOUND_DOOR_OPEN : SOUND_DOOR_CLOSE);
                 statuses[RIGHT_DOOR] = !statuses[RIGHT_DOOR];
             }
             break;
