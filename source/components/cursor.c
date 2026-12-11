@@ -29,17 +29,9 @@ enum MainMenuOption cursor_get_choice() {
 }
 
 void cursor_load() {
-    obj_set_attr(
-        &oam_mem[0],
-        ATTR0_REG | ATTR0_SQUARE | ATTR0_4BPP,
-        ATTR1_SIZE_8x8,
-        ATTR2_PALBANK(CURSOR_PALBANK) | ATTR2_ID(CURSOR_TILE_START) | ATTR2_PRIO(LAYER_0)
-    );
-
-    Objects.show(OBJECT_CURSOR);
-    memcpy(&tile_mem[4][CURSOR_TILE_START], &cursor_imageTiles, cursor_imageTilesLen);
+    Objects.set_and_load(OBJECT_CURSOR);
     memcpy(&pal_obj_bank[CURSOR_PALBANK], &cursor_imagePal, cursor_imagePalLen);
-    //cursor_set_choice(choice);
+    Objects.show(OBJECT_CURSOR);
 }
 
 void cursor_hide() {
