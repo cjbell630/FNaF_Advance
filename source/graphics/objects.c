@@ -3,6 +3,7 @@
 #include <string.h>
 #include <tonc_oam.h>
 
+#include "images/sprites/door/l_door.h"
 #include "images/sprites/menu/menu_custom_night.h"
 #include "images/sprites/menu/menu_night_marker.h"
 #include "images/sprites/menu/menu_sixth_night.h"
@@ -24,11 +25,27 @@ static const struct Object objects_data[OBJECT_END] = {
         &menu_custom_nightTiles, menu_custom_nightTilesLen, 1, 2,
         36, ATTR1_SIZE_64x32, ATTR0_WIDE,ATTR0_4BPP, PALBANK_BW
     },
-    // OBJECT_CURSOR
+    // OBJECT_MENU_NIGHT_MARKER
     {
         &menu_night_markerTiles, menu_night_markerTilesLen / 7, 7, 3,
         2, ATTR1_SIZE_16x8, ATTR0_WIDE,ATTR0_4BPP, PALBANK_BW
     },
+    // OBJECT_OFFICE_L_DOOR_TOP
+    {
+        &l_doorTiles, l_doorTilesLen / 15, 15, 8,
+        128, ATTR1_SIZE_64x64, ATTR0_SQUARE,ATTR0_4BPP, PALBANK_DOOR_L
+    },
+    // OBJECT_OFFICE_L_DOOR_MIDDLE
+    {
+        &l_doorTiles[1024], l_doorTilesLen / 15, 15, 9,
+        128+64, ATTR1_SIZE_64x64, ATTR0_SQUARE,ATTR0_4BPP, PALBANK_DOOR_L
+    },
+    // OBJECT_OFFICE_L_DOOR_BOTTOM
+    { // TODO this frame is technically half the length of the others, so you can fit more into memory if you can change the offset formula
+        &l_doorTiles[2048], l_doorTilesLen / 15, 15, 10,
+        128+128, ATTR1_SIZE_64x32, ATTR0_WIDE,ATTR0_4BPP, PALBANK_DOOR_L
+    },
+
 };
 
 void object_load_tiles(enum ObjectNames object_name, int frame_num) {
@@ -62,15 +79,15 @@ void object_set_and_load_with_pal(enum ObjectNames object_name, int pal_num) {
 }
 
 void object_set_pos(enum ObjectNames object_name, int x, int y) {
-    obj_set_pos(&oam_mem[object_name], x, y);
+    obj_set_pos(&oam_mem[objects_data[object_name].obj_index], x, y);
 }
 
 void object_hide(enum ObjectNames object_name) {
-    obj_hide(&oam_mem[object_name]);
+    obj_hide(&oam_mem[objects_data[object_name].obj_index]);
 }
 
 void object_show(enum ObjectNames object_name) {
-    obj_unhide(&oam_mem[object_name], ATTR0_REG); // TODO mode
+    obj_unhide(&oam_mem[objects_data[object_name].obj_index], ATTR0_REG); // TODO mode
 }
 
 
