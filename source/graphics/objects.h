@@ -7,10 +7,12 @@
 
 #define PALBANK_BW 0
 #define PALBANK_DOOR_L 1
+#define PALBANK_DOOR_R 2
 
 struct Object {
     const void *frame_start;
-    int frame_len;
+    int data_len; // the length of the framedata to copy
+    int frame_len; // the space between the start of frame1 and frame2
     int num_frames;
     int obj_index; // unique per scene
     int tile_index; // unique per tileset
@@ -23,6 +25,7 @@ struct Object {
 enum ObjectNames {
     OBJECT_MENU_CURSOR, OBJECT_MENU_SIXTH_NIGHT, OBJECT_MENU_CUSTOM_NIGHT, OBJECT_MENU_NIGHT_MARKER,
     OBJECT_OFFICE_L_DOOR_TOP,OBJECT_OFFICE_L_DOOR_MIDDLE,OBJECT_OFFICE_L_DOOR_BOTTOM,
+    OBJECT_OFFICE_R_DOOR_TOP,OBJECT_OFFICE_R_DOOR_MIDDLE,OBJECT_OFFICE_R_DOOR_BOTTOM,
     OBJECT_CAM_MINIMAP,
     //OBJECT_HUD_POWER_TENS, OBJECT_HUD_POWER_ONES, OBJECT_HUD_POWER_PERCENT,
     OBJECT_END

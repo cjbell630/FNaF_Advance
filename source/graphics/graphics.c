@@ -51,12 +51,6 @@ const int CAM_PB = 2;
 const int CAM_CBB = 1;
 const int CAM_SBB = 22;*/
 const int MAP_TILE_START = 50;
-const u16 LDOOR_TILE_START = 128;
-const u16 RDOOR_TILE_START = LDOOR_TILE_START + 350;
-const u8 L_DOOR_PALBANK = 1;
-const u8 R_DOOR_PALBANK = 2; // TODO make them use the same pallette
-#define DOOR_ATTR0 (ATTR0_REG | ATTR0_4BPP | ATTR0_SQUARE)
-#define DOOR2_ATTR0 (ATTR0_REG | ATTR0_4BPP | ATTR0_WIDE)
 #define LAYER_0 3
 #define LAYER_1 2
 #define LAYER_2 1
@@ -74,35 +68,25 @@ void show_static() {
 void graphics_set_office_scroll(const s16 value) {
     REG_BG0HOFS = value;
     const s16 l_door_x = 16 - value;
-    /*
-    obj_set_pos(l_door0, l_door_x, 0);
-    obj_set_pos(l_door1, l_door_x, 64);
-    obj_set_pos(l_door2, l_door_x, 128);*/
     Objects.set_position(OBJECT_OFFICE_L_DOOR_TOP, l_door_x, 0);
     Objects.set_position(OBJECT_OFFICE_L_DOOR_MIDDLE, l_door_x, 0+64);
     Objects.set_position(OBJECT_OFFICE_L_DOOR_BOTTOM, l_door_x, 0+128);
     const s16 r_door_x = 280 - value;
-    obj_set_pos(r_door0, r_door_x, 0);
-    obj_set_pos(r_door1, r_door_x, 64);
-    obj_set_pos(r_door2, r_door_x, 128);
-}
-
-void load_door_frame(const u8 frame_num, const u16 tile_start, const u16* tiles) {
-    const u16 offset = frame_num * 2560; //(1024+1024+512)
-    memcpy(&tile_mem[4][tile_start], &tiles[offset], 2048/*32 * 64*/);
-    memcpy(&tile_mem[4][tile_start + 64], &tiles[offset + 1024], 2048/*32 * 64*/);
-    memcpy(&tile_mem[4][tile_start + 128/*64*2*/], &tiles[offset + 2048/*1024*2*/], 1024/*32 * 32*/);
+    Objects.set_position(OBJECT_OFFICE_R_DOOR_TOP, r_door_x, 0);
+    Objects.set_position(OBJECT_OFFICE_R_DOOR_MIDDLE, r_door_x, 0+64);
+    Objects.set_position(OBJECT_OFFICE_R_DOOR_BOTTOM, r_door_x, 0+128);
 }
 
 void load_left_door_frame(const u8 frame_num) {
     Objects.load_tiles(OBJECT_OFFICE_L_DOOR_TOP, frame_num);
     Objects.load_tiles(OBJECT_OFFICE_L_DOOR_MIDDLE, frame_num);
     Objects.load_tiles(OBJECT_OFFICE_L_DOOR_BOTTOM, frame_num);
-    //load_door_frame(frame_num, LDOOR_TILE_START, l_doorTiles);
 }
 
 void load_right_door_frame(const u8 frame_num) {
-    load_door_frame(frame_num, RDOOR_TILE_START, r_doorTiles);
+    Objects.load_tiles(OBJECT_OFFICE_R_DOOR_TOP, frame_num);
+    Objects.load_tiles(OBJECT_OFFICE_R_DOOR_MIDDLE, frame_num);
+    Objects.load_tiles(OBJECT_OFFICE_R_DOOR_BOTTOM, frame_num);
 }
 
 void init_objects() {
@@ -121,64 +105,17 @@ void init_objects() {
     obj_set_pos(cam_map, 176 /*screen width - map width*/, 96 /*screen height - map height*/);
 
     /* DOOR CODE */
-    // TODO clean
-    /*
-    l_door0 = &oam_mem[1];
-    obj_set_attr(
-        l_door0,
-        ATTR0_HIDE,
-        ATTR1_SIZE_64x64,
-        ATTR2_PALBANK(L_DOOR_PALBANK) | ATTR2_ID(LDOOR_TILE_START) | ATTR2_PRIO(LAYER_0)
-    ); // palbank 0, tile 0
-    //obj_set_pos(l_door0, 16, 0);
-    l_door1 = &oam_mem[2];
-    obj_set_attr(
-        l_door1,
-        ATTR0_HIDE,
-        ATTR1_SIZE_64x64,
-        ATTR2_PALBANK(L_DOOR_PALBANK) | ATTR2_ID(LDOOR_TILE_START + 64) | ATTR2_PRIO(LAYER_0)
-    ); // palbank 0, tile 0
-    //obj_set_pos(l_door1, 16, 64);
-    l_door2 = &oam_mem[3];
-    obj_set_attr(
-        l_door2,
-        ATTR0_HIDE,
-        ATTR1_SIZE_64x32,
-        ATTR2_PALBANK(L_DOOR_PALBANK) | ATTR2_ID(LDOOR_TILE_START + 128) | ATTR2_PRIO(LAYER_0)
-    ); // palbank 0, tile 0*/
     Objects.set_and_load(OBJECT_OFFICE_L_DOOR_TOP);
     Objects.set_and_load(OBJECT_OFFICE_L_DOOR_MIDDLE);
     Objects.set_and_load(OBJECT_OFFICE_L_DOOR_BOTTOM);
 
-    r_door0 = &oam_mem[4];
-    obj_set_attr(
-        r_door0,
-        ATTR0_HIDE,
-        ATTR1_SIZE_64x64,
-        ATTR2_PALBANK(R_DOOR_PALBANK) | ATTR2_ID(RDOOR_TILE_START) | ATTR2_PRIO(LAYER_0)
-    ); // palbank 0, tile 0
-    //obj_set_pos(l_door0, 16, 0);
-    r_door1 = &oam_mem[5];
-    obj_set_attr(
-        r_door1,
-        ATTR0_HIDE,
-        ATTR1_SIZE_64x64,
-        ATTR2_PALBANK(R_DOOR_PALBANK) | ATTR2_ID(RDOOR_TILE_START + 64) | ATTR2_PRIO(LAYER_0)
-    ); // palbank 0, tile 0
-    r_door2 = &oam_mem[6];
-    obj_set_attr(
-        r_door2,
-        ATTR0_HIDE,
-        ATTR1_SIZE_64x32,
-        ATTR2_PALBANK(R_DOOR_PALBANK) | ATTR2_ID(RDOOR_TILE_START + 128) | ATTR2_PRIO(LAYER_0)
-    ); // palbank 0, tile 0
-    //load_left_door_frame(0);
-    load_right_door_frame(0);
-    // TODO load right door frame
+    Objects.set_and_load(OBJECT_OFFICE_R_DOOR_TOP);
+    Objects.set_and_load(OBJECT_OFFICE_R_DOOR_MIDDLE);
+    Objects.set_and_load(OBJECT_OFFICE_R_DOOR_BOTTOM);
 
     // TODO make use same pal
-    memcpy(&pal_obj_bank[L_DOOR_PALBANK], &l_doorPal, l_doorPalLen);
-    memcpy(&pal_obj_bank[R_DOOR_PALBANK], &r_doorPal, r_doorPalLen);
+    memcpy(&pal_obj_bank[PALBANK_DOOR_L], &l_doorPal, l_doorPalLen);
+    memcpy(&pal_obj_bank[PALBANK_DOOR_R], &r_doorPal, r_doorPalLen);
     /* END DOOR CODE */
 
     // TODO magic number also used in controls.c as the default value for office_horiz_scroll
@@ -196,8 +133,6 @@ void init_objects() {
 }
 
 void init_backgrounds() {
-    //unsigned short colors[2] = {0x0000, 0x7FFF,};
-    //memcpy(&pal_bg_mem[0], &colors, 4);
     CamBlipEffect.init();
     Background.set_cams();
     Background.set_office();
@@ -206,17 +141,14 @@ void init_backgrounds() {
 
 void graphics_switch_to_cams() {
     obj_unhide(cam_map, ATTR0_REG);
-    // TODO clean
-    /*
-    obj_hide(l_door0);
-    obj_hide(l_door1);
-    obj_hide(l_door2);*/
+
     Objects.hide(OBJECT_OFFICE_L_DOOR_TOP);
     Objects.hide(OBJECT_OFFICE_L_DOOR_MIDDLE);
     Objects.hide(OBJECT_OFFICE_L_DOOR_BOTTOM);
-    obj_hide(r_door0);
-    obj_hide(r_door1);
-    obj_hide(r_door2);
+    Objects.hide(OBJECT_OFFICE_R_DOOR_TOP);
+    Objects.hide(OBJECT_OFFICE_R_DOOR_MIDDLE);
+    Objects.hide(OBJECT_OFFICE_R_DOOR_BOTTOM);
+
     CamBlipEffect.load();
     //TODO: shouldn't have to do this every time, but setting
     Display.set_cams(cam_stun_timer);
@@ -226,21 +158,15 @@ void graphics_switch_to_cams() {
 
 void graphics_switch_to_office() {
     /* HIDE OBJECTS */
-    //l_door0->attr0 = l_door1->attr0 = DOOR_ATTR0; // TODO set individual bits to hide and show
-    //l_door2->attr0 =  DOOR2_ATTR0;
-    // TODO clean
-    /*
-    obj_unhide(l_door0, ATTR0_REG);
-    obj_unhide(l_door1, ATTR0_REG);
-    obj_unhide(l_door2, ATTR0_REG);*/
 
     Objects.show(OBJECT_OFFICE_L_DOOR_TOP);
     Objects.show(OBJECT_OFFICE_L_DOOR_MIDDLE);
     Objects.show(OBJECT_OFFICE_L_DOOR_BOTTOM);
-    obj_unhide(r_door0, ATTR0_REG);
-    obj_unhide(r_door1, ATTR0_REG);
-    obj_unhide(r_door2, ATTR0_REG);
+    Objects.show(OBJECT_OFFICE_R_DOOR_TOP);
+    Objects.show(OBJECT_OFFICE_R_DOOR_MIDDLE);
+    Objects.show(OBJECT_OFFICE_R_DOOR_BOTTOM);
     obj_hide(cam_map);
+
     Background.set_office();
     //cam_map->attr0 = ATTR0_HIDE;
     /* END HIDE OBJECTS */

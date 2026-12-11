@@ -3,7 +3,9 @@
 #include <string.h>
 #include <tonc_oam.h>
 
+#include "debug.h"
 #include "images/sprites/door/l_door.h"
+#include "images/sprites/door/r_door.h"
 #include "images/sprites/menu/menu_custom_night.h"
 #include "images/sprites/menu/menu_night_marker.h"
 #include "images/sprites/menu/menu_sixth_night.h"
@@ -12,45 +14,61 @@
 static const struct Object objects_data[OBJECT_END] = {
     // OBJECT_CURSOR
     {
-        &cursor_imageTiles, cursor_imageTilesLen, 1, 0,
+        &cursor_imageTiles, cursor_imageTilesLen, cursor_imageTilesLen, 1, 0,
         1, ATTR1_SIZE_8x8, ATTR0_SQUARE,ATTR0_4BPP, PALBANK_BW
     },
     // OBJECT_MENU_SIXTH_NIGHT
     {
-        &menu_sixth_nightTiles, menu_sixth_nightTilesLen, 1, 1,
+        &menu_sixth_nightTiles, menu_sixth_nightTilesLen, menu_sixth_nightTilesLen, 1, 1,
         4, ATTR1_SIZE_64x32, ATTR0_WIDE,ATTR0_4BPP, PALBANK_BW
     },
     // OBJECT_MENU_CUSTOM_NIGHT
     {
-        &menu_custom_nightTiles, menu_custom_nightTilesLen, 1, 2,
+        &menu_custom_nightTiles, menu_custom_nightTilesLen, menu_custom_nightTilesLen, 1, 2,
         36, ATTR1_SIZE_64x32, ATTR0_WIDE,ATTR0_4BPP, PALBANK_BW
     },
     // OBJECT_MENU_NIGHT_MARKER
     {
-        &menu_night_markerTiles, menu_night_markerTilesLen / 7, 7, 3,
+        &menu_night_markerTiles, menu_night_markerTilesLen / 7, menu_night_markerTilesLen / 7, 7, 3,
         2, ATTR1_SIZE_16x8, ATTR0_WIDE,ATTR0_4BPP, PALBANK_BW
     },
     // OBJECT_OFFICE_L_DOOR_TOP
     {
-        &l_doorTiles, l_doorTilesLen / 15, 15, 8,
+        &l_doorTiles, l_doorTilesLen / 30,l_doorTilesLen / 15, 15, 4,
         128, ATTR1_SIZE_64x64, ATTR0_SQUARE,ATTR0_4BPP, PALBANK_DOOR_L
     },
     // OBJECT_OFFICE_L_DOOR_MIDDLE
     {
-        &l_doorTiles[1024], l_doorTilesLen / 15, 15, 9,
-        128+64, ATTR1_SIZE_64x64, ATTR0_SQUARE,ATTR0_4BPP, PALBANK_DOOR_L
+        &l_doorTiles[1024], l_doorTilesLen / 30,l_doorTilesLen / 15, 15, 5,
+        128 + 64, ATTR1_SIZE_64x64, ATTR0_SQUARE,ATTR0_4BPP, PALBANK_DOOR_L
     },
     // OBJECT_OFFICE_L_DOOR_BOTTOM
-    { // TODO this frame is technically half the length of the others, so you can fit more into memory if you can change the offset formula
-        &l_doorTiles[2048], l_doorTilesLen / 15, 15, 10,
-        128+128, ATTR1_SIZE_64x32, ATTR0_WIDE,ATTR0_4BPP, PALBANK_DOOR_L
+    {
+        &l_doorTiles[2048], l_doorTilesLen / 60,l_doorTilesLen / 15, 15, 6,
+        128 + 128, ATTR1_SIZE_64x32, ATTR0_WIDE,ATTR0_4BPP, PALBANK_DOOR_L
+    },
+    // OBJECT_OFFICE_R_DOOR_TOP
+    {
+        &r_doorTiles, r_doorTilesLen / 30, r_doorTilesLen / 15, 15, 7,
+        320 /*128+128+64*/, ATTR1_SIZE_64x64, ATTR0_SQUARE,ATTR0_4BPP, PALBANK_DOOR_R
+    },
+    // OBJECT_OFFICE_R_DOOR_MIDDLE
+    {
+        &r_doorTiles[1024], r_doorTilesLen / 30, r_doorTilesLen / 15, 15, 8,
+        320 + 64, ATTR1_SIZE_64x64, ATTR0_SQUARE,ATTR0_4BPP, PALBANK_DOOR_R
+    },
+    // OBJECT_OFFICE_R_DOOR_BOTTOM
+    {
+        &r_doorTiles[2048], r_doorTilesLen / 60, r_doorTilesLen / 15, 15, 9,
+        320 + 128, ATTR1_SIZE_64x32, ATTR0_WIDE,ATTR0_4BPP, PALBANK_DOOR_R
     },
 
 };
 
 void object_load_tiles(enum ObjectNames object_name, int frame_num) {
     const struct Object* data = &objects_data[object_name];
-    memcpy(&tile_mem[4][data->tile_index], &data->frame_start[frame_num*data->frame_len], data->frame_len);
+    mgba_printf("loading object tiles\n");
+    memcpy(&tile_mem[4][data->tile_index], &data->frame_start[frame_num * data->frame_len], data->data_len);
 }
 
 void object_set(enum ObjectNames object_name) {
