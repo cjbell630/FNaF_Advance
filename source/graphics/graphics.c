@@ -77,18 +77,6 @@ void graphics_set_office_scroll(const s16 value) {
     Objects.set_position(OBJECT_OFFICE_R_DOOR_BOTTOM, r_door_x, 0+128);
 }
 
-void load_left_door_frame(const u8 frame_num) {
-    Objects.load_tiles(OBJECT_OFFICE_L_DOOR_TOP, frame_num);
-    Objects.load_tiles(OBJECT_OFFICE_L_DOOR_MIDDLE, frame_num);
-    Objects.load_tiles(OBJECT_OFFICE_L_DOOR_BOTTOM, frame_num);
-}
-
-void load_right_door_frame(const u8 frame_num) {
-    Objects.load_tiles(OBJECT_OFFICE_R_DOOR_TOP, frame_num);
-    Objects.load_tiles(OBJECT_OFFICE_R_DOOR_MIDDLE, frame_num);
-    Objects.load_tiles(OBJECT_OFFICE_R_DOOR_BOTTOM, frame_num);
-}
-
 void init_objects() {
     /* FROM cams on night start */
     // TODO cam_map = &OBJ_BUFFER[0];
@@ -271,8 +259,6 @@ struct GraphicsWrapper Graphics = {
     .init_backgrounds = &init_backgrounds,
     .on_room_visual_change = &graphics_on_room_visual_change,
     .set_office_scroll = &graphics_set_office_scroll,
-    .load_left_door_frame = &load_left_door_frame,
-    .load_right_door_frame = &load_right_door_frame,
     .enable_office_light = &graphics_enable_office_light,
     .clear_office_lights = &graphics_clear_office_lights,
     .stun_cams = &graphics_stun_cams,

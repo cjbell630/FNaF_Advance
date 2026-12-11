@@ -3,6 +3,7 @@
 #include "camera/camera.h"
 #include "graphics/graphics.h"
 #include "debug.h"
+#include "graphics/objects.h"
 #include "sound/sound.h"
 
 const u8 NUM_DOOR_FRAMES = 15; // TODO move
@@ -145,19 +146,29 @@ bool equipment_is_animating_cam() {
     return false;
 }
 
+void load_left_door_frame(const u8 frame_num) {
+    Objects.load_tiles(OBJECT_OFFICE_L_DOOR_TOP, frame_num);
+    Objects.load_tiles(OBJECT_OFFICE_L_DOOR_MIDDLE, frame_num);
+    Objects.load_tiles(OBJECT_OFFICE_L_DOOR_BOTTOM, frame_num);
+}
+
+void load_right_door_frame(const u8 frame_num) {
+    Objects.load_tiles(OBJECT_OFFICE_R_DOOR_TOP, frame_num);
+    Objects.load_tiles(OBJECT_OFFICE_R_DOOR_MIDDLE, frame_num);
+    Objects.load_tiles(OBJECT_OFFICE_R_DOOR_BOTTOM, frame_num);
+}
+
 void equipment_update() {
     // TODO repetitive, clean
     if (l_door_anim_frame) {
         l_door_anim_frame--;
-        mgba_printf("l door frame\n");
-        Graphics.load_left_door_frame(
+        load_left_door_frame(
             statuses[LEFT_DOOR] ? NUM_DOOR_FRAMES - l_door_anim_frame - 1 : l_door_anim_frame
         );
     }
     if (r_door_anim_frame) {
         r_door_anim_frame--;
-        mgba_printf("r door frame\n");
-        Graphics.load_right_door_frame(
+        load_right_door_frame(
             statuses[RIGHT_DOOR] ? NUM_DOOR_FRAMES - r_door_anim_frame - 1 : r_door_anim_frame
         );
     }
