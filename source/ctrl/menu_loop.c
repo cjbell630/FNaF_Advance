@@ -1,21 +1,14 @@
 #include "menu_loop.h"
 
-#include <string.h>
-#include <tonc_bios.h>
-#include <tonc_memdef.h>
-#include <tonc_memmap.h>
-#include <tonc_oam.h>
-
-#include "debug.h"
 #include "game_state.h"
 #include "components/cursor.h"
 #include "graphics/background.h"
 #include "graphics/display.h"
 #include "tick.h"
 #include "graphics/objects.h"
-#include "images/sprites/menu/menu_sixth_night.h"
-#include "images/sprites/menu/menu_custom_night.h"
-#include "images/sprites/menu/menu_night_marker.h"
+
+#include <tonc_bios.h>
+#include "debug.h"
 
 void temp_load_menu_objects() {
     // TODO make cursor pal the "B&W" pal
