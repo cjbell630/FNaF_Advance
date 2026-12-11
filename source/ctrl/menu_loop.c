@@ -50,6 +50,8 @@ void run_top_menu() {
     }
 
     Cursor.hide(); // TODO create "hide all objects" function
+    Objects.hide(OBJECT_MENU_CUSTOM_NIGHT); // TODO create "hide all objects" function
+    Objects.hide(OBJECT_MENU_SIXTH_NIGHT); // TODO create "hide all objects" function
 }
 
 void run_menu_loop() {
