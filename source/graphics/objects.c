@@ -3,18 +3,37 @@
 #include <string.h>
 #include <tonc_oam.h>
 
+#include "images/sprites/menu/menu_custom_night.h"
+#include "images/sprites/menu/menu_night_marker.h"
+#include "images/sprites/menu/menu_sixth_night.h"
+
 // TODO change to typed enum?
-static const struct Object objects_data[1] = {
+static const struct Object objects_data[OBJECT_END] = {
     // OBJECT_CURSOR
     {
-        cursor_imageTiles, cursor_imageTilesLen, 1, 0,
+        &cursor_imageTiles, cursor_imageTilesLen, 1, 0,
         1, ATTR1_SIZE_8x8, ATTR0_SQUARE,ATTR0_4BPP, PALBANK_BW
+    },
+    // OBJECT_MENU_SIXTH_NIGHT
+    {
+        &menu_sixth_nightTiles, menu_sixth_nightTilesLen, 1, 1,
+        4, ATTR1_SIZE_64x32, ATTR0_WIDE,ATTR0_4BPP, PALBANK_BW
+    },
+    // OBJECT_MENU_CUSTOM_NIGHT
+    {
+        &menu_custom_nightTiles, menu_custom_nightTilesLen, 1, 2,
+        36, ATTR1_SIZE_64x32, ATTR0_WIDE,ATTR0_4BPP, PALBANK_BW
+    },
+    // OBJECT_CURSOR
+    {
+        &menu_night_markerTiles, menu_night_markerTilesLen / 7, 7, 3,
+        2, ATTR1_SIZE_16x8, ATTR0_WIDE,ATTR0_4BPP, PALBANK_BW
     },
 };
 
 void object_load_tiles(enum ObjectNames object_name, int frame_num) {
     const struct Object* data = &objects_data[object_name];
-    memcpy(&tile_mem[4][data->tile_index], &data->frame_start[frame_num], data->frame_len);
+    memcpy(&tile_mem[4][data->tile_index], &data->frame_start[frame_num*data->frame_len], data->frame_len);
 }
 
 void object_set(enum ObjectNames object_name) {
