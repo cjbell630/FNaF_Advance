@@ -21,13 +21,13 @@ enum MainMenuOption cursor_get_choice() {
 }
 
 void cursor_load() {
-    Objects.set_and_load(OBJECT_CURSOR);
+    Objects.set_and_load(OBJECT_MENU_CURSOR);
     memcpy(&pal_obj_bank[PALBANK_BW], &cursor_imagePal, cursor_imagePalLen);
-    Objects.show(OBJECT_CURSOR);
+    Objects.show(OBJECT_MENU_CURSOR);
 }
 
 void cursor_hide() {
-    Objects.hide(OBJECT_CURSOR);
+    Objects.hide(OBJECT_MENU_CURSOR);
 }
 
 
@@ -56,7 +56,7 @@ bool cursor_set_choice(enum MainMenuOption newChoice) {
     }
 
     choice = newChoice;
-    Objects.set_position(OBJECT_CURSOR, CURSOR_X, OPTION_Y(choice));
+    Objects.set_position(OBJECT_MENU_CURSOR, CURSOR_X, OPTION_Y(choice));
     return true;
 }
 
