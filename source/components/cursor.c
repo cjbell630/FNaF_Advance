@@ -12,14 +12,6 @@
 
 enum MainMenuOption choice; // TODO handle for other menus
 
-// TODO move
-#define CURSOR_TILE_START 1
-#define CURSOR_PALBANK 0
-#define LAYER_0 3
-#define LAYER_1 2
-#define LAYER_2 1
-#define LAYER_3 0
-
 #define CURSOR_X 20
 #define OPTION_Y(n) (85+14*(n))
 
@@ -30,7 +22,7 @@ enum MainMenuOption cursor_get_choice() {
 
 void cursor_load() {
     Objects.set_and_load(OBJECT_CURSOR);
-    memcpy(&pal_obj_bank[CURSOR_PALBANK], &cursor_imagePal, cursor_imagePalLen);
+    memcpy(&pal_obj_bank[PALBANK_BW], &cursor_imagePal, cursor_imagePalLen);
     Objects.show(OBJECT_CURSOR);
 }
 

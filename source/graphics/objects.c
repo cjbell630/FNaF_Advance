@@ -8,7 +8,7 @@ static const struct Object objects_data[1] = {
     // OBJECT_CURSOR
     {
         cursor_imageTiles, cursor_imageTilesLen, 1, 0,
-        1, ATTR1_SIZE_8x8, ATTR0_SQUARE,ATTR0_4BPP, 0
+        1, ATTR1_SIZE_8x8, ATTR0_SQUARE,ATTR0_4BPP, PALBANK_BW
     },
 };
 

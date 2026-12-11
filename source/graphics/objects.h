@@ -5,6 +5,7 @@
 
 #include "images/sprites/menu/cursor_image.h"
 
+#define PALBANK_BW 0
 
 struct Object {
     const void *frame_start;
