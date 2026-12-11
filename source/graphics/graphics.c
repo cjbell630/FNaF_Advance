@@ -69,12 +69,12 @@ void graphics_set_office_scroll(const s16 value) {
     REG_BG0HOFS = value;
     const s16 l_door_x = 16 - value;
     Objects.set_position(OBJECT_OFFICE_L_DOOR_TOP, l_door_x, 0);
-    Objects.set_position(OBJECT_OFFICE_L_DOOR_MIDDLE, l_door_x, 0+64);
-    Objects.set_position(OBJECT_OFFICE_L_DOOR_BOTTOM, l_door_x, 0+128);
+    Objects.set_position(OBJECT_OFFICE_L_DOOR_MIDDLE, l_door_x, 0 + 64);
+    Objects.set_position(OBJECT_OFFICE_L_DOOR_BOTTOM, l_door_x, 0 + 128);
     const s16 r_door_x = 280 - value;
     Objects.set_position(OBJECT_OFFICE_R_DOOR_TOP, r_door_x, 0);
-    Objects.set_position(OBJECT_OFFICE_R_DOOR_MIDDLE, r_door_x, 0+64);
-    Objects.set_position(OBJECT_OFFICE_R_DOOR_BOTTOM, r_door_x, 0+128);
+    Objects.set_position(OBJECT_OFFICE_R_DOOR_MIDDLE, r_door_x, 0 + 64);
+    Objects.set_position(OBJECT_OFFICE_R_DOOR_BOTTOM, r_door_x, 0 + 128);
 }
 
 void init_objects() {
@@ -243,7 +243,7 @@ void graphics_stun_cams(const enum RoomNames room) {
     if (cam_stun_timer == 0) {
         // TOOD assuming this is called when the cams are up
         Display.set_cams(true);
-        graphics_select_cam(room, room);
+        CamBlipEffect.start();
         // TODO increase static opacity
     }
     cam_stun_timer = CAM_STUN_AMOUNT;
