@@ -62,8 +62,11 @@ void run_menu_loop() {
             case MENU_HOME:
                 run_top_menu();
                 break;
-            case MENU_CHOICE_OPTIONS:
+            case MENU_OPTIONS:
                 // TODO options menu
+                break;
+            case MENU_CUSTOM_NIGHT:
+                // TODO custom night menu
                 break;
             default: // exit function when any other state is reached
                 return;

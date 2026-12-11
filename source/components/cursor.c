@@ -87,14 +87,13 @@ void cursor_select() {
             break;
         case MENU_CHOICE_CONTINUE:
             GAME_PHASE = NIGHT_INTRO;
-            // NIGHT_NUM = 5; // preset to saved night
             break;
         case MENU_CHOICE_NIGHT_SIX:
             GAME_PHASE = NIGHT_INTRO;
             NIGHT_NUM = 6;
             break;
         case MENU_CHOICE_CUSTOM_NIGHT:
-            // TODO implement custom night menu
+            GAME_PHASE = MENU_CUSTOM_NIGHT;
             break;
         default:
             break;
