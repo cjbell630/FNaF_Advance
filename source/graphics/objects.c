@@ -67,7 +67,6 @@ static const struct Object objects_data[OBJECT_END] = {
 
 void object_load_tiles(enum ObjectNames object_name, int frame_num) {
     const struct Object* data = &objects_data[object_name];
-    mgba_printf("loading object tiles\n");
     memcpy(&tile_mem[4][data->tile_index], &data->frame_start[frame_num * data->frame_len], data->data_len);
 }
 
