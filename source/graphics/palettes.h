@@ -17,6 +17,7 @@ enum PaletteNames {
 struct PaletteController {
     void (*load_palette)(enum PaletteNames palette_name);
     void (*point_swap)(enum PaletteNames palette_name, int index0, int index1);
+    void (*set_color)(enum PaletteNames palette_name, int index, void *color);
 };
 
 extern struct PaletteController Palettes;

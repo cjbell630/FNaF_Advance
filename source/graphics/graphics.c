@@ -18,6 +18,7 @@
 #include <tonc_oam.h>
 
 #include "objects.h"
+#include "palettes.h"
 #include "frames/office_frames.h"
 
 
@@ -89,7 +90,7 @@ void init_objects() {
         ATTR2_PALBANK(0) | ATTR2_ID(MAP_TILE_START) | ATTR2_PRIO(LAYER_1)
     ); // palbank 0, tile 0
     memcpy(&tile_mem[4][MAP_TILE_START], &cam_mapTiles, cam_mapTilesLen);
-    memcpy(&pal_obj_bank[0], &cam_mapPal, cam_mapPalLen);
+    Palettes.load_palette(PALETTE_CAM_MINIMAP);
     obj_set_pos(cam_map, 176 /*screen width - map width*/, 96 /*screen height - map height*/);
 
     /* DOOR CODE */
