@@ -38,10 +38,6 @@ OBJ_ATTR* r_door2;
 /* END OBJECTS */
 
 /* CONSTANTS / DEFINITIONS */
-// TODO make these better
-#define CAM_MAP_SELECTED cam_mapPal[3];
-#define CAM_MAP_UNSELECTED cam_mapPal[4];
-const u16 CAM_MAP_ATTR0_VISIBLE = ATTR0_SQUARE | ATTR0_4BPP;
 
 /*
 const int OFFICE_PB = 0;
@@ -173,13 +169,8 @@ void graphics_switch_to_office() {
 
 void graphics_select_cam(const enum RoomNames prev_room, const enum RoomNames new_room) {
     //Swap pal of curr cam with new cam (green marker)
-    /*
-    COLOR temp = pal_obj_mem[prev_room + 3];
-    pal_obj_mem[prev_room + 3] = pal_obj_mem[new_room + 3];
-    pal_obj_mem[new_room + 3] = temp;*/
+    Palettes.point_swap(PALETTE_CAM_MINIMAP, prev_room+3, new_room+3);
     // TODO move to special object controls file
-    pal_obj_mem[prev_room + 3] = CAM_MAP_UNSELECTED;
-    pal_obj_mem[new_room + 3] = CAM_MAP_SELECTED;
 
 
     Frame cid = get_cam_img_data(new_room);

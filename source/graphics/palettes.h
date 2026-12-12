@@ -1,8 +1,10 @@
 #ifndef FNAF_ADVANCE_PALETTES_H
 #define FNAF_ADVANCE_PALETTES_H
 
+#include <tonc_types.h>
+
 struct Palette {
-    const void *data_start;
+    const void* data_start;
     int data_len;
     int palbank;
 };
@@ -17,7 +19,7 @@ enum PaletteNames {
 struct PaletteController {
     void (*load_palette)(enum PaletteNames palette_name);
     void (*point_swap)(enum PaletteNames palette_name, int index0, int index1);
-    void (*set_color)(enum PaletteNames palette_name, int index, void *color);
+    void (*set_color)(enum PaletteNames palette_name, int index, COLOR* color);
 };
 
 extern struct PaletteController Palettes;

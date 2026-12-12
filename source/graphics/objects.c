@@ -61,8 +61,7 @@ static const struct Object objects_data[OBJECT_END] = {
     {
         &r_doorTiles[2048], r_doorTilesLen / 60, r_doorTilesLen / 15, 15, 9,
         320 + 128, ATTR1_SIZE_64x32, ATTR0_WIDE,ATTR0_4BPP, PALBANK_DOOR_R
-    },
-
+    }
 };
 
 void object_load_tiles(enum ObjectNames object_name, int frame_num) {
