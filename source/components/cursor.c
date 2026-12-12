@@ -1,12 +1,5 @@
 #include "components/cursor.h"
 
-#include "images/sprites/menu/cursor_image.h"
-
-#include <string.h>
-#include <tonc_oam.h>
-#include <tonc_types.h>
-
-#include "debug.h"
 #include "ctrl/game_state.h"
 #include "graphics/objects.h"
 
@@ -21,8 +14,7 @@ enum MainMenuOption cursor_get_choice() {
 }
 
 void cursor_load() {
-    Objects.set_and_load(OBJECT_MENU_CURSOR);
-    memcpy(&pal_obj_bank[PALBANK_BW], &cursor_imagePal, cursor_imagePalLen);
+    Objects.set_and_load_with_pal(OBJECT_MENU_CURSOR);
     Objects.show(OBJECT_MENU_CURSOR);
 }
 

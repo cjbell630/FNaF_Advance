@@ -5,10 +5,11 @@
 #include "graphics/display.h"
 #include "graphics/frames/frame.h"
 #include "components/camera/cam_blip.h"
+#include "objects.h"
+#include "palettes.h"
+#include "frames/office_frames.h"
 
 #include "images/sprites/cam_map/cam_map.h"
-#include "images/sprites/door/l_door.h"
-#include "images/sprites/door/r_door.h"
 #include "images/backgrounds/office/office.h"
 
 #include "debug.h"
@@ -16,10 +17,6 @@
 #include <tonc_memdef.h>
 #include <tonc_memmap.h>
 #include <tonc_oam.h>
-
-#include "objects.h"
-#include "palettes.h"
-#include "frames/office_frames.h"
 
 
 /* BUFFERS */
@@ -90,17 +87,15 @@ void init_objects() {
     obj_set_pos(cam_map, 176 /*screen width - map width*/, 96 /*screen height - map height*/);
 
     /* DOOR CODE */
-    Objects.set_and_load(OBJECT_OFFICE_L_DOOR_TOP);
+    Objects.set_and_load_with_pal(OBJECT_OFFICE_L_DOOR_TOP);
     Objects.set_and_load(OBJECT_OFFICE_L_DOOR_MIDDLE);
     Objects.set_and_load(OBJECT_OFFICE_L_DOOR_BOTTOM);
 
-    Objects.set_and_load(OBJECT_OFFICE_R_DOOR_TOP);
+    Objects.set_and_load_with_pal(OBJECT_OFFICE_R_DOOR_TOP);
     Objects.set_and_load(OBJECT_OFFICE_R_DOOR_MIDDLE);
     Objects.set_and_load(OBJECT_OFFICE_R_DOOR_BOTTOM);
 
     // TODO make use same pal
-    memcpy(&pal_obj_bank[PALBANK_DOOR_L], &l_doorPal, l_doorPalLen);
-    memcpy(&pal_obj_bank[PALBANK_DOOR_R], &r_doorPal, r_doorPalLen);
     /* END DOOR CODE */
 
     // TODO magic number also used in controls.c as the default value for office_horiz_scroll
