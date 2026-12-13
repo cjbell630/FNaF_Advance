@@ -3,6 +3,7 @@
 #include <string.h>
 #include <tonc_memmap.h>
 
+#include "images/backgrounds/menu/menu_background.h"
 #include "images/sprites/cam_map/cam_map.h"
 #include "images/sprites/door/l_door.h"
 #include "images/sprites/door/r_door.h"
@@ -10,8 +11,12 @@
 
 
 static const struct Palette palettes_data[PALETTE_END] = {
+    // PALETTE_MENU_FREDDY
+    {&menu_backgroundPal, menu_backgroundPalLen, 0},
     // PALETTE_BW
-    {&cursor_imagePal, cursor_imagePalLen, 0},
+    {&cursor_imagePal, cursor_imagePalLen, 1},
+    // PALETTE_OFFICE
+    {},
     // PALETTE_OFFICE_L_DOOR
     {&l_doorPal, l_doorPalLen, 1},
     // PALETTE_OFFICE_R_DOOR
@@ -26,12 +31,12 @@ int palette_get_palbank(enum PaletteNames palette_name) {
 
 /* BEGIN TARGETED GENERIC FUNCS */
 
-void palette_load(PALBANK *target, enum PaletteNames palette_name) {
+void palette_load(PALBANK* target, enum PaletteNames palette_name) {
     const struct Palette* data = &palettes_data[palette_name];
     memcpy(&target[data->palbank], data->data_start, data->data_len);
 }
 
-void palette_point_swap(COLOR *target, enum PaletteNames palette_name, int index0, int index1) {
+void palette_point_swap(COLOR* target, enum PaletteNames palette_name, int index0, int index1) {
     int base_offset = palettes_data[palette_name].palbank * 16;
     COLOR color1 = target[base_offset + index1];
     target[base_offset + index1] = target[base_offset + index0];
@@ -39,7 +44,7 @@ void palette_point_swap(COLOR *target, enum PaletteNames palette_name, int index
 }
 
 // TODO maybe don't need
-void palette_set_color(COLOR *target, enum PaletteNames palette_name, int index, COLOR* color) {
+void palette_set_color(COLOR* target, enum PaletteNames palette_name, int index, COLOR* color) {
     target[palettes_data[palette_name].palbank * 16 + index] = *color;
 }
 
