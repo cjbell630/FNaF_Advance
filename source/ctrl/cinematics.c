@@ -19,7 +19,6 @@ void cinematics_play_newspaper() {
 
     Backgrounds.set_blend(0); // TODO change to reset function
     Backgrounds.set_and_load_all(BACKGROUND_NEWSPAPER);
-    load_bg_pal(newspaperPal, newspaperPalLen, BackgroundPalettes.get_palbank(PALETTE_NEWSPAPER));
     set_bg_palbank(BackgroundPalettes.get_palbank(PALETTE_NEWSPAPER));
     Display.set_still_cinematic();
     // TODO blip not showing

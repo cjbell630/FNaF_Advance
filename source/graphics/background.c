@@ -34,7 +34,7 @@ static const struct Background backgrounds_data[BACKGROUND_END] = {
     {
         &newspaperTiles, newspaperTilesLen, 0,
         &newspaperMap, newspaperMapLen, 28,
-        0, BG_REG_32x32, BG_4BPP, 3, PALETTE_BW
+        0, BG_REG_32x32, BG_4BPP, 3, PALETTE_NEWSPAPER
     },
 };
 
