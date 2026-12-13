@@ -16,23 +16,6 @@
 #include <string.h>
 #include <tonc_memdef.h>
 #include <tonc_memmap.h>
-#include <tonc_oam.h>
-
-
-/* BUFFERS */
-// OBJ_ATTR OBJ_BUFFER[128];
-/* END BUFFERS */
-
-/* OBJECTS */
-OBJ_ATTR* cam_map;
-OBJ_ATTR* l_door0;
-OBJ_ATTR* l_door1;
-OBJ_ATTR* l_door2;
-OBJ_ATTR* r_door0;
-OBJ_ATTR* r_door1;
-OBJ_ATTR* r_door2;
-
-/* END OBJECTS */
 
 /* CONSTANTS / DEFINITIONS */
 
@@ -44,18 +27,13 @@ const int OFFICE_SBB = 20;
 const int CAM_PB = 2;
 const int CAM_CBB = 1;
 const int CAM_SBB = 22;*/
-const int MAP_TILE_START = 50;
-#define LAYER_0 3
-#define LAYER_1 2
-#define LAYER_2 1
-#define LAYER_3 0
 #define CAM_STUN_AMOUNT 300
 /* END CONSTANTS / DEFINITIONS */
 
 u16 cam_stun_timer = 0; // TODO set this to 0 on night start
 
 void show_static() {
-    REG_BG2CNT = BG_PRIO(LAYER_3) | BG_CBB(3) | BG_SBB(30) | BG_WRAP | BG_AFF_16x16;
+    REG_BG2CNT = BG_PRIO(0) | BG_CBB(3) | BG_SBB(30) | BG_WRAP | BG_AFF_16x16;
     REG_DISPCNT = DCNT_BG0 | DCNT_BG2 | DCNT_MODE1;
 }
 
@@ -75,16 +53,9 @@ void init_objects() {
     /* FROM cams on night start */
     // TODO cam_map = &OBJ_BUFFER[0];
     //oam_init(oam_mem, 128);
-    cam_map = &oam_mem[0];
-    obj_set_attr(
-        cam_map,
-        ATTR0_HIDE,
-        ATTR1_SIZE_64x64, // 16x16p,
-        ATTR2_PALBANK(0) | ATTR2_ID(MAP_TILE_START) | ATTR2_PRIO(LAYER_1)
-    ); // palbank 0, tile 0
-    memcpy(&tile_mem[4][MAP_TILE_START], &cam_mapTiles, cam_mapTilesLen);
-    Palettes.load_palette(PALETTE_CAM_MINIMAP);
-    obj_set_pos(cam_map, 176 /*screen width - map width*/, 96 /*screen height - map height*/);
+
+    Objects.set_and_load_with_pal(OBJECT_CAM_MINIMAP);
+    Objects.set_position(OBJECT_CAM_MINIMAP, 176 /*screen width - map width*/, 96 /*screen height - map height*/);
 
     /* DOOR CODE */
     Objects.set_and_load_with_pal(OBJECT_OFFICE_L_DOOR_TOP);
@@ -120,14 +91,13 @@ void init_backgrounds() {
 
 
 void graphics_switch_to_cams() {
-    obj_unhide(cam_map, ATTR0_REG);
-
     Objects.hide(OBJECT_OFFICE_L_DOOR_TOP);
     Objects.hide(OBJECT_OFFICE_L_DOOR_MIDDLE);
     Objects.hide(OBJECT_OFFICE_L_DOOR_BOTTOM);
     Objects.hide(OBJECT_OFFICE_R_DOOR_TOP);
     Objects.hide(OBJECT_OFFICE_R_DOOR_MIDDLE);
     Objects.hide(OBJECT_OFFICE_R_DOOR_BOTTOM);
+    Objects.show(OBJECT_CAM_MINIMAP);
 
     CamBlipEffect.load();
     //TODO: shouldn't have to do this every time, but setting
@@ -145,14 +115,12 @@ void graphics_switch_to_office() {
     Objects.show(OBJECT_OFFICE_R_DOOR_TOP);
     Objects.show(OBJECT_OFFICE_R_DOOR_MIDDLE);
     Objects.show(OBJECT_OFFICE_R_DOOR_BOTTOM);
-    obj_hide(cam_map);
+    Objects.hide(OBJECT_CAM_MINIMAP);
 
     Background.set_office();
-    //cam_map->attr0 = ATTR0_HIDE;
     /* END HIDE OBJECTS */
 
     //show office
-    //set_bg_palbank(OFFICE_PB);
     mgba_printf("office now\n");
     Background.load_frame(&office_base_frame, MAIN_CBB, MAIN_SBB);
     Display.set_office();

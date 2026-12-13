@@ -13,6 +13,7 @@ struct Object {
     int size; // TODO technically tied to frames but here is prob fine
     int shape; // TODO above
     int bpp; // TODO above
+    int priority;
     enum PaletteNames palette;
 };
 
