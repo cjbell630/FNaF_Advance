@@ -17,7 +17,7 @@ static const struct Palette palettes_data[PALETTE_END] = {
     // PALETTE_BW
     {&cursor_imagePal, cursor_imagePalLen, 1},
     // PALETTE_NEWSPAPER
-    {&newspaperPal, newspaperPalLen, 1},
+    {&newspaperPal, newspaperPalLen, 0},
     // PALETTE_OFFICE_BG
     {},
     // PALETTE_OFFICE_L_DOOR

@@ -1,5 +1,4 @@
 #include "background.h"
-#include "bg_pal_handler.h"
 
 #include "images/backgrounds/menu/menu_background.h"
 #include "images/backgrounds/menu/menu_text.h"
