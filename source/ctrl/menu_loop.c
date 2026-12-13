@@ -2,7 +2,7 @@
 
 #include "game_state.h"
 #include "components/cursor.h"
-#include "graphics/background.h"
+#include "graphics/backgrounds.h"
 #include "graphics/display.h"
 #include "tick.h"
 #include "graphics/objects.h"

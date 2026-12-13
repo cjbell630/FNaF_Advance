@@ -1,6 +1,6 @@
 #include "cinematics.h"
 
-#include "graphics/background.h"
+#include "graphics/backgrounds.h"
 #include "graphics/display.h"
 #include "components/camera/cam_blip.h"
 

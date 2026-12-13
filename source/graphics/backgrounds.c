@@ -1,4 +1,4 @@
-#include "background.h"
+#include "backgrounds.h"
 
 #include "images/backgrounds/menu/menu_background.h"
 #include "images/backgrounds/menu/menu_text.h"
@@ -10,11 +10,6 @@
 #include <tonc_memdef.h>
 #include <tonc_memmap.h>
 #include "const/tonc_ext.h"
-
-
-const int NEWSPAPER_PB = 1;
-const int NEWSPAPER_CBB = 0;
-const int NEWSPAPER_SBB = 28;
 
 static const struct Background backgrounds_data[BACKGROUND_END] = {
     // BACKGROUND_MENU_FREDDY

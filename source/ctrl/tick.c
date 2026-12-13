@@ -9,7 +9,7 @@
 #include "ctrl/game_state.h"
 #include "components/controls.h"
 #include "graphics/graphics.h"
-#include "graphics/background.h"
+#include "graphics/backgrounds.h"
 
 #include "debug.h"
 #include <tonc_input.h>

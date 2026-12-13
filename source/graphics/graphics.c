@@ -1,6 +1,6 @@
 #include "graphics/graphics.h"
 #include "const/room_names.h"
-#include "graphics/background.h"
+#include "graphics/backgrounds.h"
 #include "graphics/frames/cam_frames.h"
 #include "graphics/display.h"
 #include "graphics/frames/frame.h"
