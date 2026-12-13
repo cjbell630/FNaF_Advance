@@ -44,22 +44,29 @@ void background_load_tiles(enum BackgroundNames background_name) {
     memcpy(&tile_mem[data->cbb][0], data->tiles_start, data->tile_data_len);
 }
 
+void background_load_palette(enum BackgroundNames background_name) {
+    BackgroundPalettes.load_palette(backgrounds_data[background_name].palette);
+}
+
+
+void background_load_map(enum BackgroundNames background_name) {
+    const struct Background* data = &backgrounds_data[background_name];
+    memcpy(&se_mem[data->sbb][0], data->map_start, data->map_data_len);
+}
 
 /**/
 
 void background_settings_main_menu() {
-    //memcpy(pal_bg_mem, menu_backgroundPal, menu_backgroundPalLen);
-    BackgroundPalettes.load_palette(PALETTE_MENU_FREDDY);
+    background_load_palette(BACKGROUND_MENU_FREDDY);
     background_load_tiles(BACKGROUND_MENU_FREDDY);
-    memcpy(&se_mem[13][0], menu_backgroundMap, menu_backgroundMapLen);
+    background_load_map(BACKGROUND_MENU_FREDDY);
+    background_set(BACKGROUND_MENU_FREDDY);
     REG_BG0HOFS = 0;
     REG_BG0VOFS = 0;
-    background_set(BACKGROUND_MENU_FREDDY);
 
-    //memcpy(&pal_bg_mem[16], menu_textPal, menu_textPalLen);
-    BackgroundPalettes.load_palette(PALETTE_BW);
+    background_load_palette(BACKGROUND_MENU_MAIN_TEXT);
     background_load_tiles(BACKGROUND_MENU_MAIN_TEXT);
-    memcpy(&se_mem[18][0], menu_textMap, menu_textMapLen);
+    background_load_map(BACKGROUND_MENU_MAIN_TEXT);
     background_set(BACKGROUND_MENU_MAIN_TEXT);
     REG_BLDCNT = BLD_TOP(BLD_BG0) | BLD_BLACK;
 }
