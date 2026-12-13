@@ -54,20 +54,21 @@ void background_load_map(enum BackgroundNames background_name) {
     memcpy(&se_mem[data->sbb][0], data->map_start, data->map_data_len);
 }
 
+void background_set_and_load_all(enum BackgroundNames background_name) {
+    background_set(background_name);
+    background_load_palette(background_name);
+    background_load_tiles(background_name);
+    background_load_map(background_name);
+}
+
 /**/
 
 void background_settings_main_menu() {
-    background_load_palette(BACKGROUND_MENU_FREDDY);
-    background_load_tiles(BACKGROUND_MENU_FREDDY);
-    background_load_map(BACKGROUND_MENU_FREDDY);
-    background_set(BACKGROUND_MENU_FREDDY);
+    background_set_and_load_all(BACKGROUND_MENU_FREDDY);
     REG_BG0HOFS = 0;
     REG_BG0VOFS = 0;
 
-    background_load_palette(BACKGROUND_MENU_MAIN_TEXT);
-    background_load_tiles(BACKGROUND_MENU_MAIN_TEXT);
-    background_load_map(BACKGROUND_MENU_MAIN_TEXT);
-    background_set(BACKGROUND_MENU_MAIN_TEXT);
+    background_set_and_load_all(BACKGROUND_MENU_MAIN_TEXT);
     REG_BLDCNT = BLD_TOP(BLD_BG0) | BLD_BLACK;
 }
 
