@@ -132,7 +132,7 @@ void graphics_switch_to_office() {
 
 void graphics_select_cam(const enum RoomNames prev_room, const enum RoomNames new_room) {
     //Swap pal of curr cam with new cam (green marker)
-    Palettes.point_swap(PALETTE_CAM_MINIMAP, prev_room+3, new_room+3);
+    ObjectPalettes.point_swap(PALETTE_CAM_MINIMAP, prev_room+3, new_room+3);
     // TODO move to special object controls file
 
 

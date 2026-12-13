@@ -82,7 +82,7 @@ void object_set(enum ObjectNames object_name) {
         &oam_mem[data->obj_index],
         ATTR0_REG | data->shape | data->bpp,
         data->size,
-        ATTR2_PALBANK(Palettes.get_palbank(data->palette)) | ATTR2_ID(data->tile_index) | ATTR2_PRIO(data->priority)
+        ATTR2_PALBANK(ObjectPalettes.get_palbank(data->palette)) | ATTR2_ID(data->tile_index) | ATTR2_PRIO(data->priority)
     );
 }
 
@@ -98,7 +98,7 @@ void object_set_and_load(enum ObjectNames object_name) {
 
 void object_set_and_load_with_pal(enum ObjectNames object_name) {
     object_set_and_load(object_name);
-    Palettes.load_palette(objects_data[object_name].palette);
+    ObjectPalettes.load_palette(objects_data[object_name].palette);
 }
 
 void object_set_pos(enum ObjectNames object_name, int x, int y) {

@@ -20,30 +20,50 @@ static const struct Palette palettes_data[PALETTE_END] = {
     {&cam_mapPal,cam_mapPalLen, 0}
 };
 
-void palette_load(enum PaletteNames palette_name) {
-    const struct Palette* data = &palettes_data[palette_name];
-    memcpy(&pal_obj_bank[data->palbank], data->data_start, data->data_len);
-}
-
 int palette_get_palbank(enum PaletteNames palette_name) {
     return palettes_data[palette_name].palbank;
 }
 
-void palette_point_swap(enum PaletteNames palette_name, int index0, int index1) {
+/* BEGIN TARGETED GENERIC FUNCS */
+
+void palette_load(PALBANK *target, enum PaletteNames palette_name) {
+    const struct Palette* data = &palettes_data[palette_name];
+    memcpy(&target[data->palbank], data->data_start, data->data_len);
+}
+
+void palette_point_swap(COLOR *target, enum PaletteNames palette_name, int index0, int index1) {
     int base_offset = palettes_data[palette_name].palbank * 16;
-    COLOR color1 = pal_obj_mem[base_offset + index1];
-    pal_obj_mem[base_offset + index1] = pal_obj_mem[base_offset + index0];
-    pal_obj_mem[base_offset + index0] = color1;
+    COLOR color1 = target[base_offset + index1];
+    target[base_offset + index1] = target[base_offset + index0];
+    target[base_offset + index0] = color1;
 }
 
 // TODO maybe don't need
-void palette_set_color(enum PaletteNames palette_name, int index, COLOR* color) {
-    pal_obj_mem[palettes_data[palette_name].palbank * 16 + index] = *color;
+void palette_set_color(COLOR *target, enum PaletteNames palette_name, int index, COLOR* color) {
+    target[palettes_data[palette_name].palbank * 16 + index] = *color;
 }
 
-struct PaletteController Palettes = {
-    .load_palette = &palette_load,
-    .point_swap = &palette_point_swap,
-    .set_color = &palette_set_color,
+/* END TARGETED GENERIC FUNCS */
+
+/* BEGIN OBJECT PAL */
+
+void palette_obj_load(enum PaletteNames palette_name) {
+    palette_load(pal_obj_bank, palette_name);
+}
+
+void palette_obj_point_swap(enum PaletteNames palette_name, int index0, int index1) {
+    palette_point_swap(pal_obj_mem, palette_name, index0, index1);
+}
+
+void palette_obj_set_color(enum PaletteNames palette_name, int index, COLOR* color) {
+    palette_set_color(pal_obj_mem, palette_name, index, color);
+}
+
+struct PaletteController ObjectPalettes = {
+    .load_palette = &palette_obj_load,
+    .point_swap = &palette_obj_point_swap,
+    .set_color = &palette_obj_set_color,
     .get_palbank = &palette_get_palbank
 };
+
+/* END OBJECT PAL */

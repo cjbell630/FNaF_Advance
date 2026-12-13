@@ -23,6 +23,6 @@ struct PaletteController {
     void (*set_color)(enum PaletteNames palette_name, int index, COLOR* color);
 };
 
-extern struct PaletteController Palettes;
+extern struct PaletteController ObjectPalettes;
 
 #endif //FNAF_ADVANCE_PALETTES_H
