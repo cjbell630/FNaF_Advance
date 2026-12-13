@@ -32,10 +32,16 @@ static const struct Background backgrounds_data[BACKGROUND_END] = {
     },
 };
 
+void background_set_offset(enum BackgroundNames background_name, int x, int y) {
+    const int bg_num = backgrounds_data[background_name].bg_num;
+    REG_BGHOFS(bg_num) = x;
+    REG_BGVOFS(bg_num) = y;
+}
 
 void background_set(enum BackgroundNames background_name) {
     const struct Background* data = &backgrounds_data[background_name];
     REG_BGCNT[data->bg_num] = BG_PRIO(data->priority) | BG_CBB(data->cbb) | BG_SBB(data->sbb) | data->bpp | data->size;
+    background_set_offset(background_name, 0, 0);
 }
 
 void background_load_tiles(enum BackgroundNames background_name) {
@@ -62,15 +68,6 @@ void background_set_and_load_all(enum BackgroundNames background_name) {
 }
 
 /**/
-
-void background_settings_main_menu() {
-    background_set_and_load_all(BACKGROUND_MENU_FREDDY);
-    REG_BG0HOFS = 0;
-    REG_BG0VOFS = 0;
-
-    background_set_and_load_all(BACKGROUND_MENU_MAIN_TEXT);
-    REG_BLDCNT = BLD_TOP(BLD_BG0) | BLD_BLACK;
-}
 
 void background_settings_newspaper() {
     Backgrounds.set_blend(0); // TODO change to reset function
@@ -150,7 +147,6 @@ void background_set_blend(int level) {
 // TODO reset background function
 
 struct BackgroundController Backgrounds = {
-    .set_main_menu = &background_settings_main_menu,
     .set_newspaper = &background_settings_newspaper,
     .set_night_intro = &background_settings_night_intro,
     .set_office = &background_settings_office,

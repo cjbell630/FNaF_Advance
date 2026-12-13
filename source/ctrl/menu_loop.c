@@ -34,7 +34,8 @@ void temp_load_menu_objects() {
 void init_menu() {
     Cursor.load();
     Cursor.set_choice(MENU_CHOICE_NEW_GAME);
-    Backgrounds.set_main_menu(); // TODO move
+    Backgrounds.set_and_load_all(BACKGROUND_MENU_FREDDY);
+    Backgrounds.set_and_load_all(BACKGROUND_MENU_MAIN_TEXT);
     Display.set_main_menu();
     temp_load_menu_objects();
     init_clock();

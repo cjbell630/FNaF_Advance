@@ -31,7 +31,6 @@ enum BackgroundNames {
 };
 
 struct BackgroundController {
-    void (*set_main_menu)();
     void (*set_newspaper)();
     void (*set_night_intro)();
     void (*set_office)();
@@ -39,12 +38,8 @@ struct BackgroundController {
     void (*load_frame)(const Frame* frame, const u16 cbb, const u16 sbb);
     void (*set_menu_frame)(int frame_num);
     void (*set_blend)(int level);
-    
-    void (*load_tiles)(enum BackgroundNames background_name);
-    void (*set_and_load_tiles)(enum BackgroundNames background_name);
-    void (*set_and_load_all)(enum BackgroundNames background_name);
-    void (*set_and_load_with_pal)(enum BackgroundNames background_name);
 
+    void (*set_and_load_all)(enum BackgroundNames background_name);
     void (*set_offset)(enum BackgroundNames background_name, int x, int y);
 };
 
