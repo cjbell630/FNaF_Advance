@@ -8,14 +8,21 @@
 #include "debug.h"
 #include <tonc_bios.h>
 
+#include "graphics/bg_pal_handler.h"
+#include "images/backgrounds/newspaper/newspaper.h"
+
 
 void cinematics_play_newspaper() {
     // TODO this is temp just to clear BG03
     CamBlipEffect.init();
     CamBlipEffect.load();
 
-    Backgrounds.set_newspaper();
+    Backgrounds.set_blend(0); // TODO change to reset function
+    Backgrounds.set_and_load_all(BACKGROUND_NEWSPAPER);
+    load_bg_pal(newspaperPal, newspaperPalLen, BackgroundPalettes.get_palbank(PALETTE_NEWSPAPER));
+    set_bg_palbank(BackgroundPalettes.get_palbank(PALETTE_NEWSPAPER));
     Display.set_still_cinematic();
+    // TODO blip not showing
     /* TODO FADE in 2 SECONDS */
     int timer = 120;
     while (timer >= 0) {

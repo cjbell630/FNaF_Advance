@@ -75,13 +75,6 @@ void background_set_and_load_all(enum BackgroundNames background_name) {
 
 /**/
 
-void background_settings_newspaper() {
-    Backgrounds.set_blend(0); // TODO change to reset function
-    Backgrounds.set_and_load_all(BACKGROUND_NEWSPAPER);
-    load_bg_pal(newspaperPal, newspaperPalLen, NEWSPAPER_PB);
-    set_bg_palbank(NEWSPAPER_PB);
-}
-
 void background_settings_night_intro() {
     Backgrounds.set_blend(0); // TODO change to reset function
     REG_BG0HOFS = 0;
@@ -146,7 +139,6 @@ void background_set_blend(int level) {
 struct BackgroundController Backgrounds = {
     .set_and_load_all = &background_set_and_load_all,
 
-    .set_newspaper = &background_settings_newspaper,
     .set_night_intro = &background_settings_night_intro,
     .set_office = &background_settings_office,
     .set_cams = &background_set_cams,

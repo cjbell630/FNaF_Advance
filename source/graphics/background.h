@@ -31,7 +31,6 @@ enum BackgroundNames {
 };
 
 struct BackgroundController {
-    void (*set_newspaper)();
     void (*set_night_intro)();
     void (*set_office)();
     void (*set_cams)();
