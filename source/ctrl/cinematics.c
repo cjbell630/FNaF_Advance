@@ -14,7 +14,7 @@ void cinematics_play_newspaper() {
     CamBlipEffect.init();
     CamBlipEffect.load();
 
-    Background.set_newspaper();
+    Backgrounds.set_newspaper();
     Display.set_still_cinematic();
     /* TODO FADE in 2 SECONDS */
     int timer = 120;
@@ -37,7 +37,7 @@ void cinematics_play_newspaper() {
 }
 
 void cinematics_play_night_intro() {
-    Background.set_night_intro();
+    Backgrounds.set_night_intro();
     Display.set_still_cinematic();
     mgba_printf("\n\n\n\n\n\nNIGHT XXXX 12AM\n\n\n\n\n\n\n");
 

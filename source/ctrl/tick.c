@@ -97,9 +97,9 @@ void tick_power_off() {
 void tick_main_menu() {
     Controls.update_menu();
     if (frame_multiple(5)) { // TODO magic numbers (4.8f)
-        Background.set_blend(rnd_max(16)); // TODO timing
+        Backgrounds.set_blend(rnd_max(16)); // TODO timing
         // TODO set blip alpha to 12-25 rnd
-        Background.set_menu_frame(rnd_max(100));
+        Backgrounds.set_menu_frame(rnd_max(100));
     }
     if (frame_multiple(18)) { // TODO magic number
         // TODO increment blip frame

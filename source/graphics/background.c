@@ -17,23 +17,55 @@ const int NEWSPAPER_PB = 1;
 const int NEWSPAPER_CBB = 0;
 const int NEWSPAPER_SBB = 28;
 
+static const struct Background backgrounds_data[BACKGROUND_END] = {
+    // BACKGROUND_MENU_FREDDY
+    {
+        &menu_backgroundTiles, menu_backgroundTilesLen, 0,
+        &menu_backgroundMap, menu_backgroundMapLen, 13,
+        0, BG_REG_64x64, BG_4BPP, 3
+    },
+    // BACKGROUND_MENU_MAIN_TEXT
+    {
+        &menu_textTiles, menu_textTilesLen, 11,
+        &menu_textMap, menu_textMapLen, 18,
+        1, BG_REG_64x64, BG_4BPP, 2
+    },
+};
+
+
+void background_set(enum BackgroundNames background_name) {
+    const struct Background* data = &backgrounds_data[background_name];
+    REG_BGCNT[data->bg_num] = BG_PRIO(data->priority) | BG_CBB(data->cbb) | BG_SBB(data->sbb) | data->bpp | data->size;
+}
+
+void background_load_tiles(enum BackgroundNames background_name) {
+    const struct Background* data = &backgrounds_data[background_name];
+    // TODO dma3_copy vs memcopy what's the difference?
+    REG_BGCNT[data->bg_num] = BG_PRIO(data->priority) | BG_CBB(data->cbb) | BG_SBB(data->sbb) | data->bpp | data->size;
+}
+
+
+/**/
+
 void background_settings_main_menu() {
     memcpy(pal_bg_mem, menu_backgroundPal, menu_backgroundPalLen);
     memcpy(&tile_mem[0][0], menu_backgroundTiles, menu_backgroundTilesLen);
     memcpy(&se_mem[13][0], menu_backgroundMap, menu_backgroundMapLen);
     REG_BG0HOFS = 0;
     REG_BG0VOFS = 0;
-    REG_BG0CNT = BG_PRIO(3) | BG_CBB(0) | BG_SBB(13) | BG_4BPP | BG_REG_64x64;
+    //REG_BG0CNT = BG_PRIO(3) | BG_CBB(0) | BG_SBB(13) | BG_4BPP | BG_REG_64x64;
+    background_set(BACKGROUND_MENU_FREDDY);
 
     memcpy(&pal_bg_mem[16], menu_textPal, menu_textPalLen);
     memcpy(&tile_mem[11][0], menu_textTiles, menu_textTilesLen);
     memcpy(&se_mem[18][0], menu_textMap, menu_textMapLen);
-    REG_BG1CNT = BG_PRIO(3) | BG_CBB(11) | BG_SBB(18) | BG_4BPP | BG_REG_64x64;
+    //REG_BG1CNT = BG_PRIO(3) | BG_CBB(11) | BG_SBB(18) | BG_4BPP | BG_REG_64x64;
+    background_set(BACKGROUND_MENU_MAIN_TEXT);
     REG_BLDCNT = BLD_TOP(BLD_BG0) | BLD_BLACK;
 }
 
 void background_settings_newspaper() {
-    Background.set_blend(0); // TODO change to reset function
+    Backgrounds.set_blend(0); // TODO change to reset function
     REG_BG0HOFS = 0;
     REG_BG0VOFS = 0; // load newspaper into memory
     // Load palette
@@ -49,7 +81,7 @@ void background_settings_newspaper() {
 }
 
 void background_settings_night_intro() {
-    Background.set_blend(0); // TODO change to reset function
+    Backgrounds.set_blend(0); // TODO change to reset function
     REG_BG0HOFS = 0;
     REG_BG0VOFS = 0; // load newspaper into memory
     // Load palette
@@ -109,7 +141,7 @@ void background_set_blend(int level) {
 
 // TODO reset background function
 
-struct BackgroundWrapper Background = {
+struct BackgroundController Backgrounds = {
     .set_main_menu = &background_settings_main_menu,
     .set_newspaper = &background_settings_newspaper,
     .set_night_intro = &background_settings_night_intro,

@@ -85,8 +85,8 @@ void init_objects() {
 
 void init_backgrounds() {
     CamBlipEffect.init();
-    Background.set_cams();
-    Background.set_office();
+    Backgrounds.set_cams();
+    Backgrounds.set_office();
 }
 
 
@@ -117,12 +117,12 @@ void graphics_switch_to_office() {
     Objects.show(OBJECT_OFFICE_R_DOOR_BOTTOM);
     Objects.hide(OBJECT_CAM_MINIMAP);
 
-    Background.set_office();
+    Backgrounds.set_office();
     /* END HIDE OBJECTS */
 
     //show office
     mgba_printf("office now\n");
-    Background.load_frame(&office_base_frame, MAIN_CBB, MAIN_SBB);
+    Backgrounds.load_frame(&office_base_frame, MAIN_CBB, MAIN_SBB);
     Display.set_office();
 
 
@@ -138,7 +138,7 @@ void graphics_select_cam(const enum RoomNames prev_room, const enum RoomNames ne
 
     Frame cid = get_cam_img_data(new_room);
 
-    Background.load_frame(&cid, MAIN_CBB, MAIN_SBB);
+    Backgrounds.load_frame(&cid, MAIN_CBB, MAIN_SBB);
     CamBlipEffect.start();
 }
 
@@ -172,7 +172,7 @@ void graphics_clear_office_lights() {
 }
 
 void graphics_on_room_visual_change(Frame* new_frame) {
-    Background.load_frame(new_frame, MAIN_CBB, MAIN_SBB);
+    Backgrounds.load_frame(new_frame, MAIN_CBB, MAIN_SBB);
 }
 
 void graphics_update_cam() {
