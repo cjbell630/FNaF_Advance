@@ -4,6 +4,7 @@
 #include <tonc_memmap.h>
 
 #include "images/backgrounds/menu/menu_background.h"
+#include "images/backgrounds/newspaper/newspaper.h"
 #include "images/sprites/cam_map/cam_map.h"
 #include "images/sprites/door/l_door.h"
 #include "images/sprites/door/r_door.h"
@@ -15,7 +16,9 @@ static const struct Palette palettes_data[PALETTE_END] = {
     {&menu_backgroundPal, menu_backgroundPalLen, 0},
     // PALETTE_BW
     {&cursor_imagePal, cursor_imagePalLen, 1},
-    // PALETTE_OFFICE
+    // PALETTE_NEWSPAPER
+    {&newspaperPal, newspaperPalLen, 1},
+    // PALETTE_OFFICE_BG
     {},
     // PALETTE_OFFICE_L_DOOR
     {&l_doorPal, l_doorPalLen, 1},

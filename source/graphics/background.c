@@ -30,13 +30,12 @@ static const struct Background backgrounds_data[BACKGROUND_END] = {
         &menu_textMap, menu_textMapLen, 18,
         1, BG_REG_64x64, BG_4BPP, 2, PALETTE_BW
     },
-    /*
     // BACKGROUND_NEWSPAPER
     {
         &newspaperTiles, newspaperTilesLen, 0,
         &newspaperMap, newspaperMapLen, 28,
         0, BG_REG_32x32, BG_4BPP, 3, PALETTE_BW
-    },*/
+    },
 };
 
 void background_set_offset(enum BackgroundNames background_name, int x, int y) {
@@ -78,19 +77,9 @@ void background_set_and_load_all(enum BackgroundNames background_name) {
 
 void background_settings_newspaper() {
     Backgrounds.set_blend(0); // TODO change to reset function
-    //Backgrounds.set_and_load_all(BACKGROUND_NEWSPAPER);
-    REG_BG0HOFS = 0;
-    REG_BG0VOFS = 0; // load newspaper into memory
-    // Load palette
+    Backgrounds.set_and_load_all(BACKGROUND_NEWSPAPER);
     load_bg_pal(newspaperPal, newspaperPalLen, NEWSPAPER_PB);
     set_bg_palbank(NEWSPAPER_PB);
-
-    // Load tiles into CBB 0
-    memcpy(&tile_mem[NEWSPAPER_CBB][0], newspaperTiles, newspaperTilesLen);
-
-    // Load map into SBB 30
-    memcpy(&se_mem[NEWSPAPER_SBB][0], newspaperMap, newspaperMapLen);
-    REG_BG0CNT = BG_CBB(NEWSPAPER_CBB) | BG_SBB(NEWSPAPER_SBB) | BG_4BPP | BG_REG_32x32;
 }
 
 void background_settings_night_intro() {
