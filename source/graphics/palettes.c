@@ -67,3 +67,27 @@ struct PaletteController ObjectPalettes = {
 };
 
 /* END OBJECT PAL */
+
+
+/* BEGIN BACKGROUND PAL */
+
+void palette_bg_load(enum PaletteNames palette_name) {
+    palette_load(pal_bg_bank, palette_name);
+}
+
+void palette_bg_point_swap(enum PaletteNames palette_name, int index0, int index1) {
+    palette_point_swap(pal_bg_mem, palette_name, index0, index1);
+}
+
+void palette_bg_set_color(enum PaletteNames palette_name, int index, COLOR* color) {
+    palette_set_color(pal_bg_mem, palette_name, index, color);
+}
+
+struct PaletteController BackgroundPalettes = {
+    .load_palette = &palette_bg_load,
+    .point_swap = &palette_bg_point_swap,
+    .set_color = &palette_bg_set_color,
+    .get_palbank = &palette_get_palbank
+};
+
+/* END BACKGROUND PAL */

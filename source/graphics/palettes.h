@@ -24,5 +24,6 @@ struct PaletteController {
 };
 
 extern struct PaletteController ObjectPalettes;
+extern struct PaletteController BackgroundPalettes;
 
 #endif //FNAF_ADVANCE_PALETTES_H
