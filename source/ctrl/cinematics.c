@@ -1,12 +1,15 @@
 #include "cinematics.h"
 
-
 #include "graphics/background.h"
 #include "graphics/display.h"
 #include "components/camera/cam_blip.h"
 
 #include "debug.h"
 #include <tonc_bios.h>
+#include <tonc_memmap.h>
+#include <string.h>
+
+#include "images/backgrounds/transition/night.h"
 
 
 void cinematics_play_newspaper() {
@@ -38,7 +41,9 @@ void cinematics_play_newspaper() {
 }
 
 void cinematics_play_night_intro() {
-    Backgrounds.set_night_intro();
+    Backgrounds.set_blend(0); // TODO change to reset function
+    Backgrounds.set_and_load_all(BACKGROUND_NIGHT_INTRO);
+    memcpy(pal_bg_bank, nightPal, nightPalLen); // TODO reexport to use bw pal (and 4bpp)
     Display.set_still_cinematic();
     mgba_printf("\n\n\n\n\n\nNIGHT XXXX 12AM\n\n\n\n\n\n\n");
 

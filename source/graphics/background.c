@@ -35,6 +35,12 @@ static const struct Background backgrounds_data[BACKGROUND_END] = {
         &newspaperMap, newspaperMapLen, 28,
         0, BG_REG_32x32, BG_4BPP, 3, PALETTE_NEWSPAPER
     },
+    // BACKGROUND_NIGHT_INTRO
+    {
+        &nightTiles, nightTilesLen, 0,
+        &nightMap, nightMapLen, 28,
+        0, BG_REG_32x32, BG_8BPP, 3, PALETTE_BW // TODO why 8bpp? reexport and use BW pal
+    },
 };
 
 void background_set_offset(enum BackgroundNames background_name, int x, int y) {
@@ -73,21 +79,6 @@ void background_set_and_load_all(enum BackgroundNames background_name) {
 }
 
 /**/
-
-void background_settings_night_intro() {
-    Backgrounds.set_blend(0); // TODO change to reset function
-    REG_BG0HOFS = 0;
-    REG_BG0VOFS = 0; // load newspaper into memory
-    // Load palette
-    memcpy(pal_bg_mem, nightPal, nightPalLen);
-
-    // Load tiles into CBB 0
-    memcpy(&tile_mem[NEWSPAPER_CBB][0], nightTiles, nightTilesLen);
-
-    // Load map into SBB 30
-    memcpy(&se_mem[NEWSPAPER_SBB][0], nightMap, nightMapLen);
-    REG_BG0CNT = BG_CBB(NEWSPAPER_CBB) | BG_SBB(NEWSPAPER_SBB) | BG_8BPP | BG_REG_32x32;
-}
 
 void background_settings_office() {
     REG_BG3HOFS = 0;
@@ -138,7 +129,6 @@ void background_set_blend(int level) {
 struct BackgroundController Backgrounds = {
     .set_and_load_all = &background_set_and_load_all,
 
-    .set_night_intro = &background_settings_night_intro,
     .set_office = &background_settings_office,
     .set_cams = &background_set_cams,
     .load_frame = &background_load_frame,
